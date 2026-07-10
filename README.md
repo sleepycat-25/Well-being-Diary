@@ -7,9 +7,10 @@
 
 ## User Stories:
 - As a user, I want to be able to create a daily entry in my well-being diary that records my mental & physical state (1-10), hours of sleep, and personal notes.
+- As a user, I want to be able to answer questions about what makes me happy, sad, anxious, and scared.
 - As a user, I want to be able to view my well-being entry collection that I've logged into and saved on my well-being diary.
 - As a user, I want to be able to delete my entry/entries.
 - As a user, I want to be able to edit an existing entry.
-- As a user, I want to receive a warning to seek help if my mental or physical state has been 5 or below for five days in a row.
+- As a user, I want to receive a warning to seek help if my mental or physical state has been 5 or below throughout my last five entries
 
  
