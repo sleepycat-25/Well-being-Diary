@@ -21,13 +21,13 @@ public class WellBeingDiary {
     // MODIFIES: this
     // EFFECTS: adds a new entry to the diary
     public void addEntry(WellBeingEntry entry) {
-
+        entries.add(entry);
     }
 
     // REQUIRES: entry is not null
     // MODIFIES: this 
     // EFFECTS: removes entry from the list of entries in the diary
     public void deleteEntry(WellBeingEntry entry) {
-
+        entries.remove(entry);
     }
 }
