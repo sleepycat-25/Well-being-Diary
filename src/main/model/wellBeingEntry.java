@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 // A single well-being entry with date, mental state, physical state, hours of sleep, 
 // responses to questions on how users are feeling, and personal notes.
-public class wellBeingEntry {
+public class WellBeingEntry {
 
     private LocalDate date;
     private int mentalState;
@@ -19,7 +19,7 @@ public class wellBeingEntry {
     // EFFECTS: contructs a single well-being entry with null date, mental state score of 0, 
     //          physical state score of 0, 0 hours of sleep, empty reponse about happiness, 
     //          empty response about sadness, empty response about anxiety, and empty personal note.
-    public wellBeingEntry() {
+    public WellBeingEntry() {
         this.date = null;
         this.mentalState = 0;
         this.physicalState = 0;

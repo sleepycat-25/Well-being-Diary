@@ -4,16 +4,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 // A well-being diary containing a collection of well-being entries
-public class wellBeingDiary {
-    private List<wellBeingEntry> entries;
+public class WellBeingDiary {
+    private List<WellBeingEntry> entries;
 
     // constructor 
-    public wellBeingDiary() {
+    public WellBeingDiary() {
         entries = new ArrayList<>();
     }
 
     // EFFECTS: returns the list of entries that have been logged
-    public List<wellBeingEntry> getEntries() {
+    public List<WellBeingEntry> getEntries() {
         return entries;
+    }
+
+    // REQUIRES: entry is not null
+    // MODIFIES: this
+    // EFFECTS: adds a new entry to the diary
+    public void addEntry(WellBeingEntry entry) {
+
+    }
+
+    // REQUIRES: entry is not null
+    // MODIFIES: this 
+    // EFFECTS: removes entry from the list of entries in the diary
+    public void deleteEntry(WellBeingEntry entry) {
+
     }
 }
