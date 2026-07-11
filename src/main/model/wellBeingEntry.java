@@ -3,7 +3,7 @@ package model;
 import java.time.LocalDate;
 
 // A single well-being entry with date, mental state, physical state, hours of sleep, 
-// questionnaires, and personal notes.
+// responses to questions on how users are feeling, and personal notes.
 public class wellBeingEntry {
 
     private LocalDate date;
@@ -24,10 +24,56 @@ public class wellBeingEntry {
         this.mentalState = 0;
         this.physicalState = 0;
         this.sleepDuration = 0;
-        this.happinessResponse = null;
-        this.sadnessResponse = null;
-        this.anxietyResponse = null;
-        this.personalNote = null;
+        this.happinessResponse = " ";
+        this.sadnessResponse = " ";
+        this.anxietyResponse = " ";
+        this.personalNote = " ";
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets mentalState to the given value
+    public void setMentalState(int state) {
+        // stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets physicalState to the given Value
+    public void setPhysicalState(int state) {
+        // stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets the sleepDuration to the given Value
+    public void setSleepDuration(int hours) {
+        // stub
+    }
+
+    // REQUIRES: response is not null
+    // MODIFIES: this
+    // EFFECTS: sets the happinessResponse to response
+    public void addHappinessResponse(String response) {
+        // stub 
+    }
+
+    // REQUIRES: response is not null
+    // MODIFIES: this
+    // EFFECTS: sets the sadnessResponse to response
+    public void addSadnessResponse(String response) {
+        // stub 
+    }
+
+    // REQUIRES: response is not null
+    // MODIFIES: this
+    // EFFECTS: sets the anxietyResponse to response
+    public void addAnxietyResponse(String response) {
+        // stub 
+    }
+
+    // REQUIRES: note is not null
+    // MODIFIES: this
+    // EFFECTS: sets the personalNote to note
+    public void addPersonalNote(String note) {
+        // stub 
     }
 
     // EFFECTS: returns the date in which the entry is created
@@ -50,19 +96,23 @@ public class wellBeingEntry {
         return sleepDuration; // stub
     }
 
-    public String happinessResponse() {
+    // EFFECTS: returns the user's response to the question "What makes you happy today?"
+    public String getHappinessResponse() {
         return happinessResponse; // stub
     }
 
-    public String sadnessResponse() {
+    // EFFECTS: returns the user's response to the question "What makes you sad today?"
+    public String getSadnessResponse() {
         return sadnessResponse; // stub
     }
 
-    public String anxietyResponse() {
+    // EFFECTS: returns the user's response to the question "What makes you anxious today?"
+    public String getAnxietyResponse() {
         return anxietyResponse; // stub
     }
 
-    public String personalNote() {
+    // EFFECTS: returns the user's personal note
+    public String getPersonalNote() {
         return personalNote; // stub
     }
 }
