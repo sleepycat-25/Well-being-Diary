@@ -26,8 +26,11 @@ public class WellBeingDiary {
 
     // REQUIRES: entry is not null
     // MODIFIES: this 
-    // EFFECTS: removes entry from the list of entries in the diary
+    // EFFECTS: removes entry from the list of entries in the diary, 
+    //          if the entry is in the list of entries
     public void deleteEntry(WellBeingEntry entry) {
-        entries.remove(entry);
+        if (entries.contains(entry)) {
+            entries.remove(entry);
+        }
     }
 }

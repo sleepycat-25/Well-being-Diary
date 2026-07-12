@@ -11,12 +11,13 @@ public class WellBeingDiaryTest {
 
     WellBeingDiary diary;
     WellBeingEntry entry1;
+    WellBeingEntry entry2;
     
     @BeforeEach
     void runBefore() {
         diary = new WellBeingDiary();
         entry1 = new WellBeingEntry();
-
+        entry2 = new WellBeingEntry();
     }
 
     @Test
@@ -35,6 +36,22 @@ public class WellBeingDiaryTest {
         diary.deleteEntry(entry1);
         assertEquals(0, diary.getEntries().size());
         assertFalse(diary.getEntries().contains(entry1));
+    }
+
+    @Test
+    void testDeleteWhenNoEntry() {
+        assertEquals(0, diary.getEntries().size());
+        diary.deleteEntry(entry1);
+        assertEquals(0, diary.getEntries().size());
+    }
+
+    @Test
+    void testDeleteUnexistingEntry() {
+        diary.addEntry(entry1);
+        assertEquals(1, diary.getEntries().size());
+
+        diary.deleteEntry(entry2);
+        assertEquals(1, diary.getEntries().size());
     }
 
     @Test
