@@ -17,7 +17,6 @@ public class WellBeingEntry {
     private String sadnessResponse;
     private String anxietyResponse;
     private String personalNote;
-    // idk abt the questionnaires and personal notes
     
     // EFFECTS: contructs a single well-being entry with today's, mental state score of 0, 
     //          physical state score of 0, 0 hours of sleep, empty reponse about happiness, 
