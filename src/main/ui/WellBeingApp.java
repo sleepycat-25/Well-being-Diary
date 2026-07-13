@@ -1,11 +1,14 @@
 package ui;
 
 import model.WellBeingDiary;
+import model.WellBeingEntry;
 
 import java.util.Scanner;
 
 // Sources:
 // https://www.w3schools.com/java/java_user_input.asp 
+// https://www.w3schools.com/java/java_strings_specchars.asp 
+// https://www.w3schools.com/java/ref_scanner_nextint.asp 
 
 // A console-based Well-being application
 public class WellBeingApp {
@@ -15,18 +18,84 @@ public class WellBeingApp {
 
     public WellBeingApp() {
         diary = new WellBeingDiary();
-        scanner = new Scanner(System.in); // creates a scanner object
+        scanner = new Scanner(System.in); // creates a scanner object to read what the user types
+
+        runApp();
     }
 
     // MODIFIES: this
     // EFFECTS: runs the application
     public void runApp() {
         System.out.println("Hey there! Hope you're doing well!");
+        displayMenu();
+
+        System.out.println("Select an option!");
+        String command = scanner.nextLine(); // string input
+
+        processCommand(command);
     }
 
-    // EFFECTS: display the menu optiions when users open the app
+    // EFFECTS: displays the menu optiions when users open the app
     private void displayMenu() {
-        // stub
+        System.out.println("\n Menu");
+        System.out.println("\t 'c' : create a new entry");
+        System.out.println("\t 'v' : view existing entries");
+        System.out.println("\t 'q' : quit");
     }
+
+    // EFFECTS: processes user input 
+    private void processCommand(String command) {
+        if (command.equals("c")) {
+            createNewEntry();
+        } else if (command.equals("v")) {
+            // view existing entries
+        } else if (command.equals("q")) {
+            //quit
+        } else {
+            System.out.println("Invalid command");
+        }
+    }
+
+    // EFFECTS: creates new entry and asks users questions
+    private void createNewEntry() {
+        WellBeingEntry newEntry = new WellBeingEntry();
+
+        System.out.println("How are you mentally feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
+        int mentalStateRespond = scanner.nextInt();
+        newEntry.setMentalState(mentalStateRespond);
+        System.out.println("Mental state (1-10): " + newEntry.getMentalState());
+
+        System.out.println("How are you physically feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
+        int physicalStateRespond = scanner.nextInt();
+        newEntry.setPhysicalState(physicalStateRespond);
+        System.out.println("Mental state (1-10): " + newEntry.getPhysicalState());
+
+        System.out.println("How many hours did you sleep last night?");
+        int hoursOfSleep = scanner.nextInt();
+        scanner.nextLine(); // cleaning up the leftover from nextInt()
+        newEntry.setSleepDuration(hoursOfSleep);
+        System.out.println("Sleep duration: " + newEntry.getSleepDuration() + " hours");
+
+        System.out.println("What makes you happy today?");
+        String happinessResponse = scanner.nextLine();
+        newEntry.addHappinessResponse(happinessResponse);
+        System.out.println("What makes me happy today: " + newEntry.getHappinessResponse());
+
+        System.out.println("What makes you sad today?");
+        String sadnessResponse = scanner.nextLine();
+        newEntry.addSadnessResponse(sadnessResponse);
+        System.out.println("What makes me sad today: " + newEntry.getSadnessResponse());
+
+        System.out.println("What makes you anxious today?");
+        String anxietyResponse = scanner.nextLine();
+        newEntry.addAnxietyResponse(anxietyResponse);
+        System.out.println("What makes me anxious today: " + newEntry.getAnxietyResponse());
+
+        System.out.println("Please write a personal note about your well-being today!");
+        String note = scanner.nextLine();
+        newEntry.addPersonalNote(note);
+        System.out.println("Personal note: " + newEntry.getPersonalNote());
+    }
+
 
 }
