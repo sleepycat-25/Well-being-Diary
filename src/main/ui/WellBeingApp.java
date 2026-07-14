@@ -3,8 +3,6 @@ package ui;
 import model.WellBeingDiary;
 import model.WellBeingEntry;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 // Code adapted from:
@@ -55,6 +53,7 @@ public class WellBeingApp {
         System.out.println("\t 'c' : create a new entry");
         System.out.println("\t 'v' : view existing entries");
         System.out.println( "\t 'd' : delete an entry");
+        System.out.println("\t 'e': edit an entry");
         System.out.println("\t 'q' : quit");
     }
 
@@ -66,6 +65,8 @@ public class WellBeingApp {
             viewEntries();
         }  else if (command.equals("d")) {
             deleteAnEntry();
+        } else if (command.equals("e")) {
+            editAnEntry();
         } else {
             System.out.println("Invalid command");
         }
@@ -153,5 +154,101 @@ public class WellBeingApp {
         }
     }
 
+    private void editAnEntry() {
+        if (diary.getEntries().isEmpty()) {
+            System.out.println("You currently have no entries");
+        } else {
+            for (int i = 0; i < diary.getEntries().size(); i++) {
+                System.out.println((i + 1) + ": " + diary.getEntries().get(i).getDate());
+            }
+            System.out.println("Type the number of the entry you'd like to edit!"); // fix the wording later maybe
 
+            int entryNum = scanner.nextInt();
+            scanner.nextLine(); // clean up leftover new line
+
+            WellBeingEntry toEdit = diary.getEntries().get(entryNum - 1);
+
+            System.out.println("What do you want to edit?");
+            System.out.println("'m' -> mental state");
+            System.out.println("'p' -> physical state");
+            System.out.println("'s' -> sleep duration");
+            System.out.println("'hr' -> happiness response");
+            System.out.println("'sr' -> sadness response");
+            System.out.println("'ar' -> anxiety response");
+            System.out.println("'pr' -> personal note");
+
+            String editCommand = scanner.nextLine();
+            if (editCommand.equals("m")) {
+                editMentalState(toEdit);
+            } else if (editCommand.equals("p")) {
+                editPhysicalState(toEdit);
+            } else if (editCommand.equals("s")) {
+                editSleepDuration(toEdit);
+            } else if (editCommand.equals("hr")) {
+                editHappinessResponse(toEdit);
+            } else if (editCommand.equals("sr")) {
+                editSadnesssResponse(toEdit);
+            } else if (editCommand.equals("ar")) {
+                editAnxietyResponse(toEdit);
+            } else if (editCommand.equals("pr")) {
+                editPersonalNote(toEdit);
+            } else {
+                System.out.println("Invalid command");
+            }
+        }
+    }
+
+    private void editMentalState(WellBeingEntry entry) {
+        System.out.println("Type your new mental state score!");
+        int newMentalState = scanner.nextInt();
+        scanner.nextLine();
+        entry.setMentalState(newMentalState);
+        System.out.println("Update successful!");
+    }
+
+    private void editPhysicalState(WellBeingEntry entry) {
+        System.out.println("Type your new physical state score!");
+        int newPhysicallState = scanner.nextInt();
+        scanner.nextLine();
+        entry.setPhysicalState(newPhysicallState);
+        System.out.println("Update successful!");
+    }
+
+    private void editSleepDuration(WellBeingEntry entry) {
+        System.out.println("Type your new sleep duration!");
+        int newSleepDuration = scanner.nextInt();
+        scanner.nextLine();
+        entry.setSleepDuration(newSleepDuration);
+        System.out.println("Update successful!");
+    }
+
+    private void editHappinessResponse(WellBeingEntry entry) {
+        System.out.println("So what makes you happy today?");
+        String newHappinessResponse = scanner.nextLine();
+        entry.addHappinessResponse(newHappinessResponse);
+        System.out.println("Update successful!");
+    }
+
+    private void editSadnesssResponse(WellBeingEntry entry) {
+        System.out.println("So what makes you sad today?");
+        String newSadnessResponse = scanner.nextLine();
+        entry.addSadnessResponse(newSadnessResponse);
+        System.out.println("Update successful!");
+    }
+
+    private void editAnxietyResponse(WellBeingEntry entry) {
+        System.out.println("So what makes you anxious today?");
+        String newAnxietyResponse = scanner.nextLine();
+        entry.addAnxietyResponse(newAnxietyResponse);
+        System.out.println("Update successful!");
+    }
+
+    private void editPersonalNote(WellBeingEntry entry) {
+        System.out.println("What do you want to change your personal note to?");
+        String newPersonalNote = scanner.nextLine();
+        entry.addPersonalNote(newPersonalNote);
+        System.out.println("Update successful");
+    }
+    
+    
 }
