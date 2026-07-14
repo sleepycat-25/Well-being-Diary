@@ -7,7 +7,7 @@ import java.util.List;
 public class WellBeingDiary {
     private List<WellBeingEntry> entries;
 
-    // constructor 
+    // EFFECTS: construct a wellbeing diary with a collection of entries
     public WellBeingDiary() {
         entries = new ArrayList<>();
     }
