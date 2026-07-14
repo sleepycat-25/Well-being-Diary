@@ -47,6 +47,7 @@ public class WellBeingApp {
         System.out.println("You're awesome! Hope to see you again!");
     }
 
+    // MODIFIES: this
     // EFFECTS: displays the menu options when users open the app
     private void displayMenu() {
         System.out.println("\n Menu");
@@ -57,6 +58,7 @@ public class WellBeingApp {
         System.out.println("\t 'q' : quit");
     }
 
+    // MODIFIES: this
     // EFFECTS: processes user input 
     private void processCommand(String command) {
         if (command.equals("c")) {
@@ -72,6 +74,7 @@ public class WellBeingApp {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: creates new entry and asks users questions
     private void createNewEntry() {
         WellBeingEntry newEntry = new WellBeingEntry();
@@ -84,6 +87,7 @@ public class WellBeingApp {
         System.out.println("Entry added to your diary!");
     }
 
+    // MODIFIES: this
     // EFFECTS: processes integer inputs
     private void inputScores(WellBeingEntry entry) {
         System.out.println("How are you mentally feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
@@ -103,6 +107,7 @@ public class WellBeingApp {
         System.out.println("Sleep duration: " + entry.getSleepDuration() + " hours");
     }
 
+    // MODIFIES: this
     // EFFECTS: processes string inputs
     private void inputResponses(WellBeingEntry entry) {
         System.out.println("What makes you happy today?");
@@ -126,6 +131,7 @@ public class WellBeingApp {
         System.out.println("Personal note: " + entry.getPersonalNote());
     }
 
+    // MODIFIES: this
     // EFFECTS: lets users view entries
     private void viewEntries() {
         if (diary.getEntries().isEmpty()) {
@@ -145,6 +151,7 @@ public class WellBeingApp {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: lets users delete an existing entry
     private void deleteAnEntry() {
         if (diary.getEntries().isEmpty()) {
@@ -164,6 +171,7 @@ public class WellBeingApp {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: lets users edit an existing entry
     private void editAnEntry() {
         if (diary.getEntries().isEmpty()) {
@@ -200,6 +208,8 @@ public class WellBeingApp {
         System.out.println("'pr' -> personal note");
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: processes edit command
     private void executeEditCommand(String editCommand, WellBeingEntry entry) {
         if (editCommand.equals("m")) {
@@ -221,6 +231,8 @@ public class WellBeingApp {
         }
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: lets users edit the mental state of an entry
     private void editMentalState(WellBeingEntry entry) {
         System.out.println("Type your new mental state score!");
@@ -230,6 +242,8 @@ public class WellBeingApp {
         System.out.println("Update successful!");
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: lets users edit the physical state of an entry
     private void editPhysicalState(WellBeingEntry entry) {
         System.out.println("Type your new physical state score!");
@@ -239,6 +253,8 @@ public class WellBeingApp {
         System.out.println("Update successful!");
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: lets users edit the sleep duration of an entry
     private void editSleepDuration(WellBeingEntry entry) {
         System.out.println("Type your new sleep duration!");
@@ -248,6 +264,8 @@ public class WellBeingApp {
         System.out.println("Update successful!");
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: lets users edit the happiness response of an entry
     private void editHappinessResponse(WellBeingEntry entry) {
         System.out.println("So what makes you happy today?");
@@ -256,6 +274,8 @@ public class WellBeingApp {
         System.out.println("Update successful!");
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: lets users edit the sadness response of an entry
     private void editSadnesssResponse(WellBeingEntry entry) {
         System.out.println("So what makes you sad today?");
@@ -264,6 +284,8 @@ public class WellBeingApp {
         System.out.println("Update successful!");
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: lets users edit the anxiety response of an entry
     private void editAnxietyResponse(WellBeingEntry entry) {
         System.out.println("So what makes you anxious today?");
@@ -272,6 +294,8 @@ public class WellBeingApp {
         System.out.println("Update successful!");
     }
 
+    // REQUIRES: entry is not null
+    // MODIFIES: entry
     // EFFECTS: lets users edit the personal note of an entry
     private void editPersonalNote(WellBeingEntry entry) {
         System.out.println("What do you want to change your personal note to?");
