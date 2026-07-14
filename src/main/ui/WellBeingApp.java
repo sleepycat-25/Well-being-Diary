@@ -54,6 +54,7 @@ public class WellBeingApp {
         System.out.println("\n Menu");
         System.out.println("\t 'c' : create a new entry");
         System.out.println("\t 'v' : view existing entries");
+        System.out.println( "\t 'd' : delete an entry");
         System.out.println("\t 'q' : quit");
     }
 
@@ -63,7 +64,9 @@ public class WellBeingApp {
             createNewEntry();
         } else if (command.equals("v")) {
             viewEntries();
-        }  else {
+        }  else if (command.equals("d")) {
+            deleteAnEntry();
+        } else {
             System.out.println("Invalid command");
         }
     }
@@ -128,6 +131,25 @@ public class WellBeingApp {
                 System.out.println("  Personal note: " + e.getPersonalNote());
                 System.out.println("=================================================");
             }
+        }
+    }
+
+    // EFFECTS: lets users delete an existing entry
+    private void deleteAnEntry() {
+        if (diary.getEntries().isEmpty()) {
+            System.out.println("You currently have no entries");
+        } else {
+            for (int i = 0; i < diary.getEntries().size(); i++) {
+                System.out.println((i + 1) + ": " + diary.getEntries().get(i).getDate());
+            }
+            System.out.println("Type the number of the entry you'd like to delete!"); // fix the wording later maybe
+
+            int entryNum = scanner.nextInt();
+            scanner.nextLine(); // clean up leftover new line
+
+            WellBeingEntry toDelete = diary.getEntries().get(entryNum - 1);
+            diary.deleteEntry(toDelete);
+            System.out.println("Entry deleted");
         }
     }
 
