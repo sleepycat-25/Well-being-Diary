@@ -6,8 +6,8 @@
 - I am highly interested in this project as I have been struggling with homesickness and mild anxiety recently. I find that going back to my routine and being alone again after 2 months of being home is mentally very challenging. I've been slightly overwhelmed by all the responsibilities of adulthood that I've had to handle on my own, let alone having to be sick all alone after an insanely long flight, as well as cope with loneliness. Therefore, I'm creating this project hoping that it will help us navigate through whatever difficulties we face in life.  
 
 ## User Stories:
-- As a user, I want to be able to create a daily entry in my well-being diary that records my mental & physical state (1-10), hours of sleep, and personal notes.
-- As a user, I want to be able to answer questions about what makes me happy, sad, anxious, and scared.
+- As a user, I want to be able to create a daily entry in my well-being diary that records my mental & physical state (1-10) and hours of sleep.
+- As a user, I want to be able to answer questions about what makes me happy, sad, anxious, and scared, as well as add a personal note about my well-being.
 - As a user, I want to be able to view my well-being entry collection that I've logged into and saved on my well-being diary.
 - As a user, I want to be able to delete my entry/entries.
 - As a user, I want to be able to edit an existing entry.

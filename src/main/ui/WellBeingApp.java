@@ -3,9 +3,14 @@ package ui;
 import model.WellBeingDiary;
 import model.WellBeingEntry;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
-// Sources:
+// Code adapted from:
+// https://github.students.cs.ubc.ca/CPSC210/TellerApp/blob/main/src/main/ca/ubc/cpsc210/bank/ui/TellerApp.java
+
+// Additional sources:
 // https://www.w3schools.com/java/java_user_input.asp 
 // https://www.w3schools.com/java/java_strings_specchars.asp 
 // https://www.w3schools.com/java/ref_scanner_nextint.asp 
@@ -26,13 +31,22 @@ public class WellBeingApp {
     // MODIFIES: this
     // EFFECTS: runs the application
     public void runApp() {
+        boolean appRunning = true;
         System.out.println("Hey there! Hope you're doing well!");
-        displayMenu();
 
-        System.out.println("Select an option!");
-        String command = scanner.nextLine(); // string input
+        while (appRunning) {
+            displayMenu();
 
-        processCommand(command);
+            System.out.println("Select an option!");
+            String command = scanner.nextLine(); // string input
+
+            if (command.equals("q")) {
+                appRunning = false;
+            } else {
+                processCommand(command);
+            }
+        }
+        System.out.println("You're awesome! Hope to see you again!");
     }
 
     // EFFECTS: displays the menu optiions when users open the app
@@ -48,10 +62,8 @@ public class WellBeingApp {
         if (command.equals("c")) {
             createNewEntry();
         } else if (command.equals("v")) {
-            // view existing entries
-        } else if (command.equals("q")) {
-            //quit
-        } else {
+            viewEntries();
+        }  else {
             System.out.println("Invalid command");
         }
     }
@@ -68,7 +80,7 @@ public class WellBeingApp {
         System.out.println("How are you physically feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
         int physicalStateRespond = scanner.nextInt();
         newEntry.setPhysicalState(physicalStateRespond);
-        System.out.println("Mental state (1-10): " + newEntry.getPhysicalState());
+        System.out.println("Physical state (1-10): " + newEntry.getPhysicalState());
 
         System.out.println("How many hours did you sleep last night?");
         int hoursOfSleep = scanner.nextInt();
@@ -95,6 +107,28 @@ public class WellBeingApp {
         String note = scanner.nextLine();
         newEntry.addPersonalNote(note);
         System.out.println("Personal note: " + newEntry.getPersonalNote());
+
+        diary.addEntry(newEntry);
+        System.out.println("Entry added to your diary!");
+    }
+
+    // EFFECTS: lets users view entries
+    private void viewEntries() {
+        if (diary.getEntries().isEmpty()) {
+            System.out.println("You currently have no entries");
+        } else {
+            for (WellBeingEntry e : diary.getEntries()) {
+                System.out.println("Date: " + e.getDate());
+                System.out.println("  Mental State: " + e.getMentalState());
+                System.out.println("  Physical State: " + e.getPhysicalState());
+                System.out.println("  Sleep Duration: " + e.getSleepDuration());
+                System.out.println("  What makes me happy: " + e.getHappinessResponse());
+                System.out.println("  What makes me sad: " + e.getSadnessResponse());
+                System.out.println("  What makes me anxious: " + e.getAnxietyResponse());
+                System.out.println("  Personal note: " + e.getPersonalNote());
+                System.out.println("=================================================");
+            }
+        }
     }
 
 
