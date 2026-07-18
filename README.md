@@ -11,6 +11,8 @@
 - As a user, I want to be able to view my well-being entry collection that I've logged into and saved on my well-being diary.
 - As a user, I want to be able to delete my entry/entries.
 - As a user, I want to be able to edit an existing entry.
-- As a user, I want to receive a warning to seek help if my mental or physical state has been 5 or below throughout my last five entries
+- As a user, I want to receive a warning to seek help if my mental or physical state has been 5 or below throughout my last five entries.
+- As a user, when I select the quit option from the application menu, I want to have the option to save the entire state of my well-being diary to file.
+- As a user, when I start the application, I want to have the option to load the last/most recent state of my well-being diary to file.
 
  
