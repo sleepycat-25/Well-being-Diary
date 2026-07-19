@@ -18,11 +18,25 @@ public class WellBeingEntry {
     private String anxietyResponse;
     private String personalNote;
     
-    // EFFECTS: contructs a single well-being entry with today's, mental state score of 0, 
-    //          physical state score of 0, 0 hours of sleep, empty reponse about happiness, 
+    // EFFECTS: contructs a single well-being entry with today's date, mental state score of 0, 
+    //          physical state score of 0, 0 hours of sleep, empty response about happiness, 
     //          empty response about sadness, empty response about anxiety, and empty personal note.
     public WellBeingEntry() {
         this.date = LocalDate.now();
+        this.mentalState = 0;
+        this.physicalState = 0;
+        this.sleepDuration = 0;
+        this.happinessResponse = "";
+        this.sadnessResponse = "";
+        this.anxietyResponse = "";
+        this.personalNote = "";
+    }
+
+    // note: a second "constructor" made while working through JsonReader because we 
+    //       want to preserve the date that was saved.
+    // EFFECTS: contructs a single well-being entry with given date and default values.
+    public WellBeingEntry(LocalDate date) {
+        this.date = date;
         this.mentalState = 0;
         this.physicalState = 0;
         this.sleepDuration = 0;

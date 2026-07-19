@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.util.stream.Stream;
 
 import model.WellBeingDiary;
@@ -17,7 +18,8 @@ import org.json.*;
 // some research done along the way:
 // https://www.w3schools.com/JAVA/ref_string_valueof.asp
 
-// Represents a reader that reads WellBeingDiary from JSON data stored in file
+// Represents a reader that reads WellBeingDiary from JSON data stored in file, and 
+// turns them back into Java objects
 public class JsonReader {
 
     private String source;
@@ -66,15 +68,16 @@ public class JsonReader {
     // MODIFIES: diary
     // EFFECTS: parses well-being entry from JSON object and adds it to diary
     private void addEntry(WellBeingDiary diary, JSONObject jsonObject) {
-        // Category category = Category.valueOf(jsonObject.getString("category"));
-        WellBeingEntry entry = new WellBeingEntry();
+        LocalDate date = LocalDate.parse(jsonObject.getString("date"));
+        WellBeingEntry entry = new WellBeingEntry(date);
 
-        entry.setMentalState(jsonObject.getInt("Mental state"));
-        entry.setPhysicalState(jsonObject.getInt("Physical state"));
-        entry.setSleepDuration(jsonObject.getInt("Sleep duration"));
-        entry.addHappinessResponse(jsonObject.getString("Reason to feel happy"));
-        entry.addSadnessResponse(jsonObject.getString("Reason to feel sad"));
-        entry.addAnxietyResponse(jsonObject.getString("Reason to feel anxious"));
+        entry.setMentalState(jsonObject.getInt("mentalState"));
+        entry.setPhysicalState(jsonObject.getInt("physicalState"));
+        entry.setSleepDuration(jsonObject.getInt("sleepDuration"));
+        entry.addHappinessResponse(jsonObject.getString("happinessResponse"));
+        entry.addSadnessResponse(jsonObject.getString("sadnessResponse"));
+        entry.addAnxietyResponse(jsonObject.getString("anxietyResponse"));
+        entry.addPersonalNote(jsonObject.getString("personalNote"));
 
         diary.addEntry(entry);
     }
