@@ -5,6 +5,8 @@ import model.WellBeingEntry;
 
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 // Code adapted from:
 // https://github.students.cs.ubc.ca/CPSC210/TellerApp/blob/main/src/main/ca/ubc/cpsc210/bank/ui/TellerApp.java
 
@@ -14,6 +16,7 @@ import java.util.Scanner;
 // https://www.w3schools.com/java/ref_scanner_nextint.asp 
 
 // A console-based Well-being application
+@ExcludeFromJacocoGeneratedReport
 public class WellBeingApp {
 
     private WellBeingDiary diary;
