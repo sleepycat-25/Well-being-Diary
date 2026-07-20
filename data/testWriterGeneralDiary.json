@@ -1,0 +1,22 @@
+{"entries": [
+    {
+        "date": "2026-07-19",
+        "happinessResponse": "I did well on my midterm",
+        "personalNote": "I'm just happy lowkey",
+        "mentalState": 8,
+        "physicalState": 8,
+        "sleepDuration": 7,
+        "sadnessResponse": "I kinda miss my mom",
+        "anxietyResponse": "I have another midterm in 3 days"
+    },
+    {
+        "date": "2026-07-20",
+        "happinessResponse": "I did well on my project",
+        "personalNote": "I'm just happy lowkey cuz I slept for 10 hours I feel amazing",
+        "mentalState": 8,
+        "physicalState": 10,
+        "sleepDuration": 7,
+        "sadnessResponse": "I kinda miss my mom",
+        "anxietyResponse": "I have another midterm in 3 days"
+    }
+]}
