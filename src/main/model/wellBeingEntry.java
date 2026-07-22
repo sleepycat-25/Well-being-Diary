@@ -2,12 +2,15 @@ package model;
 
 import java.time.LocalDate;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Sources:
 // https://www.w3schools.com/java/java_date.asp 
 
 // A single well-being entry with date, mental state, physical state, hours of sleep, 
 // responses to questions on how users are feeling, and personal notes.
-public class WellBeingEntry {
+public class WellBeingEntry implements Writable {
 
     private LocalDate date;
     private int mentalState;
@@ -132,5 +135,20 @@ public class WellBeingEntry {
     // EFFECTS: returns the user's personal note
     public String getPersonalNote() {
         return personalNote; 
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("date", date.toString());
+        json.put("mentalState", mentalState);
+        json.put("physicalState", physicalState);
+        json.put("sleepDuration", sleepDuration);
+        json.put("happinessResponse", happinessResponse);
+        json.put("sadnessResponse", sadnessResponse);
+        json.put("anxietyResponse", anxietyResponse);
+        json.put("personalNote", personalNote);
+
+        return json;
     }
 }

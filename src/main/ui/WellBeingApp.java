@@ -2,13 +2,18 @@ package ui;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // Code adapted from:
 // https://github.students.cs.ubc.ca/CPSC210/TellerApp/blob/main/src/main/ca/ubc/cpsc210/bank/ui/TellerApp.java
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git 
 
 // Additional resources:
 // https://www.w3schools.com/java/java_user_input.asp 
@@ -19,13 +24,18 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 @ExcludeFromJacocoGeneratedReport
 public class WellBeingApp {
 
+    private static final String JSON_STORE = "./data/diary.json";
     private WellBeingDiary diary;
     private Scanner scanner; // to get user input 
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     public WellBeingApp() {
         diary = new WellBeingDiary();
         scanner = new Scanner(System.in); // creates a scanner object to read what the user types
 
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runApp();
     }
 
@@ -58,6 +68,8 @@ public class WellBeingApp {
         System.out.println("\t 'v' : view existing entries");
         System.out.println("\t 'd' : delete an entry");
         System.out.println("\t 'e': edit an entry");
+        System.out.println("\t 's' : save diary to file");
+        System.out.println("\t 'l' : load diary from file");
         System.out.println("\t 'q' : quit");
     }
 
@@ -72,6 +84,10 @@ public class WellBeingApp {
             deleteAnEntry();
         } else if (command.equals("e")) {
             editAnEntry();
+        } else if (command.equals("s")) {
+            saveDiary();
+        } else if (command.equals("l")) {
+            loadDiary();
         } else {
             System.out.println("Invalid command");
         }
@@ -305,6 +321,29 @@ public class WellBeingApp {
         String newPersonalNote = scanner.nextLine();
         entry.addPersonalNote(newPersonalNote);
         System.out.println("Update successful");
+    }
+
+    // EFFECTS: saves the diary to file
+    private void saveDiary() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(diary);
+            jsonWriter.close();
+            System.out.println("Saved diary to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads the diary from file
+    private void loadDiary() {
+        try {
+            diary = jsonReader.read();
+            System.out.println("Loaded diary from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
     
     

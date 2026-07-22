@@ -3,8 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 // A well-being diary containing a collection of well-being entries
-public class WellBeingDiary {
+public class WellBeingDiary implements Writable {
     private List<WellBeingEntry> entries;
 
     // EFFECTS: construct a wellbeing diary with a collection of entries
@@ -32,5 +36,24 @@ public class WellBeingDiary {
         if (entries.contains(entry)) {
             entries.remove(entry);
         }
+    }
+
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("entries", entriesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns entries in this diary as a JSON array
+    private JSONArray entriesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (WellBeingEntry entry : entries) {
+            jsonArray.put(entry.toJson());
+        }
+
+        return jsonArray;
     }
 }
