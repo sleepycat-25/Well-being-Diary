@@ -1,0 +1,14 @@
+{
+    "entries": [
+        {
+            "date": "2026-07-19",
+            "mentalState": 11,
+            "physicalState": 10,
+            "sleepDuration": 9,
+            "happinessResponse": "I finished my midterm",
+            "sadnessResponse": "I'm a bit homesick",
+            "anxietyResponse": "My project is due in 3 days",
+            "personalNote": "I feel so fresh after sleeping for 11 hours!"
+        }
+    ]
+}

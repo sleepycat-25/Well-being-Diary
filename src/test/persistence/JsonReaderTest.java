@@ -57,6 +57,17 @@ public class JsonReaderTest {
         }
     }
 
+    @Test
+    void testReaderInvalidStateWellBeingDiary() {
+        JsonReader reader = new JsonReader("./data/testReaderInvalidStateWellBeingDiary.json");
+        try {
+            reader.read();
+            fail("Couldn't read from file");
+        } catch (IOException e) {
+            
+        }
+    }
+
     private void checkFirstEntry(WellBeingEntry firstEntry) {
         assertEquals(8, firstEntry.getMentalState());
         assertEquals(7, firstEntry.getPhysicalState());
