@@ -3,10 +3,13 @@ package model;
 import java.time.LocalDate;
 
 import org.json.JSONObject;
+
+import model.Exceptions.InvalidStateExceptions;
 import persistence.Writable;
 
 // Sources:
 // https://www.w3schools.com/java/java_date.asp 
+// https://github.students.cs.ubc.ca/CPSC210/TellerAppRobust.git
 
 // A single well-being entry with date, mental state, physical state, hours of sleep, 
 // responses to questions on how users are feeling, and personal notes.
@@ -49,17 +52,23 @@ public class WellBeingEntry implements Writable {
         this.personalNote = "";
     }
 
-    // REQUIRES: 1 <= state <= 10
     // MODIFIES: this
     // EFFECTS: sets mentalState to the given value (1-10)
-    public void setMentalState(int state) {
+    public void setMentalState(int state) throws InvalidStateExceptions {
+        if (1 < state || state > 10) {
+            throw new InvalidStateExceptions("Mental state must be from 1 to 10 (inclusive)");
+        }
+        
         this.mentalState = state;
     }
 
-    // REQUIRES: 1 <= state <= 10
     // MODIFIES: this
     // EFFECTS: sets physicalState to the given Value (1-10)
-    public void setPhysicalState(int state) {
+    public void setPhysicalState(int state) throws InvalidStateExceptions {
+        if (1 < state || state > 10) {
+            throw new InvalidStateExceptions("Physical state must be from 1 to 10 (inclusive)");
+        }
+
         this.physicalState = state;
     }
 

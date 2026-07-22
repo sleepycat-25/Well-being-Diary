@@ -1,12 +1,16 @@
 package model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import model.Exceptions.InvalidStateExceptions;
+
+// Sources:
+// https://www.w3schools.com/java/java_try_catch.asp 
 
 public class WellBeingEntryTest {
 
@@ -23,15 +27,95 @@ public class WellBeingEntryTest {
     }
 
     @Test
-    void testSetMentalState() {
-        entry.setMentalState(6);
-        assertEquals(6, entry.getMentalState());
+    void testSetMentalStateOne() {
+        try {
+            entry.setMentalState(1);
+        } catch (InvalidStateExceptions e) {
+            fail("Exception should not have been thrown");
+        }
+        assertEquals(1, entry.getMentalState());
     }
 
     @Test
-    void testPhysicalState() {
-        entry.setPhysicalState(5);
+    void testSetMentalStateTen() {
+        try {
+            entry.setMentalState(10);
+        } catch (InvalidStateExceptions e) {
+            fail("Exception should not have been thrown");
+        }
+        assertEquals(10, entry.getMentalState());
+    }
+
+    @Test
+    void testSetMentalStateErrorZero() {
+        try {
+            entry.setMentalState(0);
+            fail();
+        } catch (InvalidStateExceptions e) {
+            System.out.println("Mental state should be from 1 to 10");
+        }
+    }
+
+    @Test
+    void testSetMentalStateErrorEleven() {
+        try {
+            entry.setMentalState(11);
+            fail();
+        } catch (InvalidStateExceptions e) {
+            System.out.println("Mental state should be from 1 to 10");
+        }
+    }
+
+    @Test
+    void testPhysicalStateOne() {
+        try {
+            entry.setPhysicalState(1);
+        } catch (InvalidStateExceptions e) {
+            fail("Exception should not have been thrown");
+        }
+    
+        assertEquals(1, entry.getPhysicalState());
+    }
+
+    @Test
+    void testPhysicalStateFive() {
+        try {
+            entry.setPhysicalState(5);
+        } catch (InvalidStateExceptions e) {
+            fail("Exception should not have been thrown");
+        }
         assertEquals(5, entry.getPhysicalState());
+    }
+
+    @Test
+    void testPhysicalStateTen() {
+        try {
+            entry.setPhysicalState(10);
+        } catch (InvalidStateExceptions e) {
+            fail("Exception should not have been thrown");
+        }
+        assertEquals(10, entry.getPhysicalState());
+    }
+
+     @Test
+    void testSetPhysicalStateErrorZero() {
+        try {
+            entry.setPhysicalState(0);
+            fail();
+        } catch (InvalidStateExceptions e) {
+            // expected
+            System.out.println("Physical state should be from 1 to 10");
+        }
+    }
+
+    @Test
+    void testSetPhysicalStateErrorEleven() {
+        try {
+            entry.setPhysicalState(11);
+            fail();
+        } catch (InvalidStateExceptions e) {
+            System.out.println("Physical state should be from 1 to 10");
+        }
     }
 
     @Test

@@ -2,6 +2,8 @@ package persistence;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
+import model.Exceptions.InvalidStateExceptions;
+
 import org.junit.jupiter.api.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
@@ -63,12 +65,12 @@ public class JsonWriterTest {
             checkFirstEntry(entries.get(0));
             checkSecondEntry(entries.get(1));
 
-        } catch (IOException e) {
+        } catch (IOException | InvalidStateExceptions e) {
             fail("Exception should not have been thrown");
         }
     }
 
-    private WellBeingEntry createFirstEntry() {
+    private WellBeingEntry createFirstEntry() throws InvalidStateExceptions {
         WellBeingEntry firstEntry = new WellBeingEntry(LocalDate.of(2026, 7, 19));
         firstEntry.setMentalState(8);
         firstEntry.setPhysicalState(8);
@@ -80,7 +82,7 @@ public class JsonWriterTest {
         return firstEntry;
     }
 
-    private WellBeingEntry createSecondEntry() {
+    private WellBeingEntry createSecondEntry() throws InvalidStateExceptions {
         WellBeingEntry secondEntry = new WellBeingEntry(LocalDate.of(2026, 7, 20));
         secondEntry.setMentalState(8);
         secondEntry.setPhysicalState(10);

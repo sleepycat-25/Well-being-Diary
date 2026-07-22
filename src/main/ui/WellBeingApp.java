@@ -2,6 +2,7 @@ package ui;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
+import model.Exceptions.InvalidStateExceptions;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -26,7 +27,7 @@ public class WellBeingApp {
 
     private static final String JSON_STORE = "./data/diary.json";
     private WellBeingDiary diary;
-    private Scanner scanner; // to get user input 
+    private Scanner scanner; // to get user input
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
@@ -74,13 +75,13 @@ public class WellBeingApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: processes user input 
+    // EFFECTS: processes user input
     private void processCommand(String command) {
         if (command.equals("c")) {
             createNewEntry();
         } else if (command.equals("v")) {
             viewEntries();
-        }  else if (command.equals("d")) {
+        } else if (command.equals("d")) {
             deleteAnEntry();
         } else if (command.equals("e")) {
             editAnEntry();
@@ -109,21 +110,57 @@ public class WellBeingApp {
     // MODIFIES: this
     // EFFECTS: processes integer inputs
     private void inputScores(WellBeingEntry entry) {
-        System.out.println("How are you mentally feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
-        int mentalStateRespond = scanner.nextInt();
-        entry.setMentalState(mentalStateRespond);
-        System.out.println("Mental state (1-10): " + entry.getMentalState());
+        inputMentalState(entry);
 
-        System.out.println("How are you physically feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
-        int physicalStateRespond = scanner.nextInt();
-        entry.setPhysicalState(physicalStateRespond);
-        System.out.println("Physical state (1-10): " + entry.getPhysicalState());
+        inputPhysicalState(entry);
 
         System.out.println("How many hours did you sleep last night?");
         int hoursOfSleep = scanner.nextInt();
         scanner.nextLine(); // cleaning up the leftover from nextInt()
         entry.setSleepDuration(hoursOfSleep);
         System.out.println("Sleep duration: " + entry.getSleepDuration() + " hours");
+    }
+
+    // MODIFIES: entry
+    // EFFECTS: ask user to input mental state.
+    // if the value is invalid, it will keep asking until the user enters a valid
+    // value
+    private void inputMentalState(WellBeingEntry entry) {
+        boolean inputValid = false; // user has not entered anything yet
+
+        while (!inputValid) {
+            System.out
+                    .println("How are you mentally feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
+            int mentalStateRespond = scanner.nextInt();
+            try {
+                entry.setMentalState(mentalStateRespond);
+                inputValid = true; // will never reach this if an exception is thrown (!true = false)
+            } catch (InvalidStateExceptions e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        System.out.println("Mental state (1-10): " + entry.getMentalState());
+    }
+
+    // MODIFIES: entry
+    // EFFECTS: ask user to input physical state.
+    // if the value is invalid, it will keep asking until the user enters a valid
+    // value
+    private void inputPhysicalState(WellBeingEntry entry) {
+        boolean inputValid = false;
+
+        while (!inputValid) {
+            System.out.println(
+                    "How are you physically feeling from 1 to 10 today (1 means terrible, 10 means amazing!)?");
+            int physicalStateRespond = scanner.nextInt();
+            try {
+                entry.setPhysicalState(physicalStateRespond);
+            } catch (InvalidStateExceptions e) {
+                System.out.println(e.getMessage());
+            }
+        }
+        System.out.println("Physical state (1-10): " + entry.getPhysicalState());
     }
 
     // MODIFIES: this
@@ -257,8 +294,12 @@ public class WellBeingApp {
         System.out.println("Type your new mental state score!");
         int newMentalState = scanner.nextInt();
         scanner.nextLine();
-        entry.setMentalState(newMentalState);
-        System.out.println("Update successful!");
+        try {
+            entry.setMentalState(newMentalState);
+            System.out.println("Update successful!");
+        } catch (InvalidStateExceptions e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     // REQUIRES: entry is not null
@@ -266,10 +307,14 @@ public class WellBeingApp {
     // EFFECTS: lets users edit the physical state of an entry
     private void editPhysicalState(WellBeingEntry entry) {
         System.out.println("Type your new physical state score!");
-        int newPhysicallState = scanner.nextInt();
+        int newPhysicalState = scanner.nextInt();
         scanner.nextLine();
-        entry.setPhysicalState(newPhysicallState);
-        System.out.println("Update successful!");
+        try {
+            entry.setPhysicalState(newPhysicalState);
+            System.out.println("Update successful!");
+        } catch (InvalidStateExceptions e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     // REQUIRES: entry is not null
@@ -345,6 +390,5 @@ public class WellBeingApp {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
-    
-    
+
 }
