@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
-import model.Exceptions.InvalidStateExceptions; 
+import model.exceptions.InvalidStateExceptions;
 
 import org.json.*;
 

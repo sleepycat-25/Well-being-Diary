@@ -2,7 +2,7 @@ package ui;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
-import model.Exceptions.InvalidStateExceptions;
+import model.exceptions.InvalidStateExceptions;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 

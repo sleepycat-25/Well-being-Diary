@@ -64,7 +64,7 @@ public class JsonReaderTest {
             reader.read();
             fail("Couldn't read from file");
         } catch (IOException e) {
-            
+            // expected
         }
     }
 

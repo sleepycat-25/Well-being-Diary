@@ -2,7 +2,7 @@ package persistence;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
-import model.Exceptions.InvalidStateExceptions;
+import model.exceptions.InvalidStateExceptions;
 
 import org.junit.jupiter.api.Test;
 

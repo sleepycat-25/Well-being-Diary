@@ -1,10 +1,10 @@
 {"entries": [{
-    "date": "2026-07-21",
-    "happinessResponse": "I'm alive",
-    "personalNote": "I'm so tired, jetlagged, and I miss home",
-    "mentalState": 2,
+    "date": "2026-07-22",
+    "happinessResponse": "Im alive",
+    "personalNote": "I feel okay",
+    "mentalState": 5,
     "physicalState": 4,
-    "sleepDuration": 4,
+    "sleepDuration": 2,
     "sadnessResponse": "I miss my cat",
-    "anxietyResponse": "I don't know if I'll make friends in class"
+    "anxietyResponse": "I have a mditerm"
 }]}

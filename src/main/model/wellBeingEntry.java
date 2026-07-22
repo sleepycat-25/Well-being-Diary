@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 import org.json.JSONObject;
 
-import model.Exceptions.InvalidStateExceptions;
+import model.exceptions.InvalidStateExceptions;
 import persistence.Writable;
 
 // Sources:

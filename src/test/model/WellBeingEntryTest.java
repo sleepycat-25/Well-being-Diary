@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.Exceptions.InvalidStateExceptions;
+import model.exceptions.InvalidStateExceptions;
 
 // Sources:
 // https://www.w3schools.com/java/java_try_catch.asp 
@@ -27,42 +27,26 @@ public class WellBeingEntryTest {
     }
 
     @Test
-    void testSetMentalStateOne() {
-        try {
-            entry.setMentalState(1);
-        } catch (InvalidStateExceptions e) {
-            fail("Exception should not have been thrown");
-        }
+    void testSetMentalStateOne() throws InvalidStateExceptions {
+        entry.setMentalState(1);
         assertEquals(1, entry.getMentalState());
     }
 
     @Test
-    void testSetMentalStateTwo() {
-        try {
-            entry.setMentalState(2);
-        } catch (InvalidStateExceptions e) {
-            fail("Exception should not have been thrown");
-        }
+    void testSetMentalStateTwo() throws InvalidStateExceptions {
+        entry.setMentalState(2);
         assertEquals(2, entry.getMentalState());
     }
 
     @Test
-    void testSetMentalStateFive() {
-        try {
-            entry.setMentalState(5);
-        } catch (InvalidStateExceptions e) {
-            fail("Exception should not have been thrown");
-        }
+    void testSetMentalStateFive() throws InvalidStateExceptions {
+        entry.setMentalState(5);
         assertEquals(5, entry.getMentalState());
     }
 
     @Test
-    void testSetMentalStateTen() {
-        try {
-            entry.setMentalState(10);
-        } catch (InvalidStateExceptions e) {
-            fail("Exception should not have been thrown");
-        }
+    void testSetMentalStateTen() throws InvalidStateExceptions {
+        entry.setMentalState(10);
         assertEquals(10, entry.getMentalState());
     }
 
@@ -97,37 +81,24 @@ public class WellBeingEntryTest {
     }
 
     @Test
-    void testPhysicalStateOne() {
-        try {
-            entry.setPhysicalState(1);
-        } catch (InvalidStateExceptions e) {
-            fail("Exception should not have been thrown");
-        }
-    
+    void testPhysicalStateOne() throws InvalidStateExceptions {
+        entry.setPhysicalState(1);
         assertEquals(1, entry.getPhysicalState());
     }
 
     @Test
-    void testPhysicalStateFive() {
-        try {
-            entry.setPhysicalState(5);
-        } catch (InvalidStateExceptions e) {
-            fail("Exception should not have been thrown");
-        }
+    void testPhysicalStateFive() throws InvalidStateExceptions {
+        entry.setPhysicalState(5);
         assertEquals(5, entry.getPhysicalState());
     }
 
     @Test
-    void testPhysicalStateTen() {
-        try {
-            entry.setPhysicalState(10);
-        } catch (InvalidStateExceptions e) {
-            fail("Exception should not have been thrown");
-        }
+    void testPhysicalStateTen() throws InvalidStateExceptions {
+        entry.setPhysicalState(10);
         assertEquals(10, entry.getPhysicalState());
     }
 
-     @Test
+    @Test
     void testSetPhysicalStateErrorZero() {
         try {
             entry.setPhysicalState(0);
