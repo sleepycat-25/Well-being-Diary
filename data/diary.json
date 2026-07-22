@@ -1,10 +1,10 @@
 {"entries": [{
     "date": "2026-07-21",
-    "happinessResponse": "I slept so well last night!",
-    "personalNote": "I'm feeling great!",
-    "mentalState": 9,
-    "physicalState": 10,
-    "sleepDuration": 11,
-    "sadnessResponse": "I have school today",
-    "anxietyResponse": "I'm a bit scared about my midterm"
+    "happinessResponse": "I'm alive",
+    "personalNote": "I'm so tired, jetlagged, and I miss home",
+    "mentalState": 2,
+    "physicalState": 4,
+    "sleepDuration": 4,
+    "sadnessResponse": "I miss my cat",
+    "anxietyResponse": "I don't know if I'll make friends in class"
 }]}

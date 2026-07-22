@@ -47,25 +47,8 @@ public class JsonWriterTest {
     void testWriterGeneralDiary() {
         try {
             WellBeingDiary diary = new WellBeingDiary();
-            WellBeingEntry firstEntry = new WellBeingEntry(LocalDate.of(2026, 7, 19));
-            firstEntry.setMentalState(8);
-            firstEntry.setPhysicalState(8);
-            firstEntry.setSleepDuration(7);
-            firstEntry.addHappinessResponse("I did well on my midterm");
-            firstEntry.addSadnessResponse("I kinda miss my mom");
-            firstEntry.addAnxietyResponse("I have another midterm in 3 days");
-            firstEntry.addPersonalNote("I'm just happy lowkey");
-            diary.addEntry(firstEntry);
-
-            WellBeingEntry secondEntry = new WellBeingEntry(LocalDate.of(2026, 7, 20));
-            secondEntry.setMentalState(8);
-            secondEntry.setPhysicalState(10);
-            secondEntry.setSleepDuration(7);
-            secondEntry.addHappinessResponse("I did well on my project");
-            secondEntry.addSadnessResponse("I kinda miss my mom");
-            secondEntry.addAnxietyResponse("I have another midterm in 3 days");
-            secondEntry.addPersonalNote("I'm just happy lowkey cuz I slept for 10 hours I feel amazing");
-            diary.addEntry(secondEntry);
+            diary.addEntry(createFirstEntry());
+            diary.addEntry(createSecondEntry());
 
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralDiary.json");
             writer.open();
@@ -77,29 +60,58 @@ public class JsonWriterTest {
             List<WellBeingEntry> entries = diary.getEntries();
             assertEquals(2, entries.size());
             
-            WellBeingEntry first = entries.get(0);
-            assertEquals(LocalDate.of(2026, 7, 19), first.getDate());
-            assertEquals(8, first.getMentalState());
-            assertEquals(8, first.getPhysicalState());
-            assertEquals(7, first.getSleepDuration());
-            assertEquals("I did well on my midterm", first.getHappinessResponse());
-            assertEquals("I kinda miss my mom", first.getSadnessResponse());
-            assertEquals("I have another midterm in 3 days", first.getAnxietyResponse());
-            assertEquals("I'm just happy lowkey", first.getPersonalNote());
-
-            WellBeingEntry second = entries.get(1);
-            assertEquals(LocalDate.of(2026, 7, 20), second.getDate());
-            assertEquals(8, second.getMentalState());
-            assertEquals(10, second.getPhysicalState());
-            assertEquals(7, second.getSleepDuration());
-            assertEquals("I did well on my project", second.getHappinessResponse());
-            assertEquals("I kinda miss my mom", second.getSadnessResponse());
-            assertEquals("I have another midterm in 3 days", second.getAnxietyResponse());
-            assertEquals("I'm just happy lowkey cuz I slept for 10 hours I feel amazing", second.getPersonalNote());
+            checkFirstEntry(entries.get(0));
+            checkSecondEntry(entries.get(1));
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
+    }
+
+    private WellBeingEntry createFirstEntry() {
+        WellBeingEntry firstEntry = new WellBeingEntry(LocalDate.of(2026, 7, 19));
+        firstEntry.setMentalState(8);
+        firstEntry.setPhysicalState(8);
+        firstEntry.setSleepDuration(7);
+        firstEntry.addHappinessResponse("I did well on my midterm");
+        firstEntry.addSadnessResponse("I kinda miss my mom");
+        firstEntry.addAnxietyResponse("I have another midterm in 3 days");
+        firstEntry.addPersonalNote("I'm just happy lowkey");
+        return firstEntry;
+    }
+
+    private WellBeingEntry createSecondEntry() {
+        WellBeingEntry secondEntry = new WellBeingEntry(LocalDate.of(2026, 7, 20));
+        secondEntry.setMentalState(8);
+        secondEntry.setPhysicalState(10);
+        secondEntry.setSleepDuration(7);
+        secondEntry.addHappinessResponse("I did well on my project");
+        secondEntry.addSadnessResponse("I kinda miss my mom");
+        secondEntry.addAnxietyResponse("I have another midterm in 3 days");
+        secondEntry.addPersonalNote("I'm just happy lowkey cuz I slept for 10 hours I feel amazing");
+        return secondEntry;
+    }
+
+    private void checkFirstEntry(WellBeingEntry entry) {
+        assertEquals(LocalDate.of(2026, 7, 19), entry.getDate());
+        assertEquals(8, entry.getMentalState());
+        assertEquals(8, entry.getPhysicalState());
+        assertEquals(7, entry.getSleepDuration());
+        assertEquals("I did well on my midterm", entry.getHappinessResponse());
+        assertEquals("I kinda miss my mom", entry.getSadnessResponse());
+        assertEquals("I have another midterm in 3 days", entry.getAnxietyResponse());
+        assertEquals("I'm just happy lowkey", entry.getPersonalNote());
+    }
+
+    private void checkSecondEntry(WellBeingEntry entry) {
+        assertEquals(LocalDate.of(2026, 7, 20), entry.getDate());
+        assertEquals(8, entry.getMentalState());
+        assertEquals(10, entry.getPhysicalState());
+        assertEquals(7, entry.getSleepDuration());
+        assertEquals("I did well on my project", entry.getHappinessResponse());
+        assertEquals("I kinda miss my mom", entry.getSadnessResponse());
+        assertEquals("I have another midterm in 3 days", entry.getAnxietyResponse());
+        assertEquals("I'm just happy lowkey cuz I slept for 10 hours I feel amazing", entry.getPersonalNote());
     }
 
 }
