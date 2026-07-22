@@ -7,11 +7,13 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.exceptions.InvalidStateExceptions;
 
 // Sources:
 // https://www.w3schools.com/java/java_try_catch.asp 
 
+@ExcludeFromJacocoGeneratedReport
 public class WellBeingEntryTest {
 
     WellBeingEntry entry;
