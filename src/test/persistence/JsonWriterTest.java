@@ -12,6 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@ExcludeFromJacocoGeneratedReport
 public class JsonWriterTest {
 
     @Test
