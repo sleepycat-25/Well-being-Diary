@@ -37,6 +37,26 @@ public class WellBeingEntryTest {
     }
 
     @Test
+    void testSetMentalStateTwo() {
+        try {
+            entry.setMentalState(2);
+        } catch (InvalidStateExceptions e) {
+            fail("Exception should not have been thrown");
+        }
+        assertEquals(2, entry.getMentalState());
+    }
+
+    @Test
+    void testSetMentalStateFive() {
+        try {
+            entry.setMentalState(5);
+        } catch (InvalidStateExceptions e) {
+            fail("Exception should not have been thrown");
+        }
+        assertEquals(5, entry.getMentalState());
+    }
+
+    @Test
     void testSetMentalStateTen() {
         try {
             entry.setMentalState(10);
@@ -50,6 +70,16 @@ public class WellBeingEntryTest {
     void testSetMentalStateErrorZero() {
         try {
             entry.setMentalState(0);
+            fail();
+        } catch (InvalidStateExceptions e) {
+            System.out.println("Mental state should be from 1 to 10");
+        }
+    }
+
+    @Test
+    void testSetMentalStateErrorNegative() {
+        try {
+            entry.setMentalState(-1);
             fail();
         } catch (InvalidStateExceptions e) {
             System.out.println("Mental state should be from 1 to 10");

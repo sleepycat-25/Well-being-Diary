@@ -55,7 +55,7 @@ public class WellBeingEntry implements Writable {
     // MODIFIES: this
     // EFFECTS: sets mentalState to the given value (1-10)
     public void setMentalState(int state) throws InvalidStateExceptions {
-        if (1 < state || state > 10) {
+        if (1 > state || state > 10) {
             throw new InvalidStateExceptions("Mental state must be from 1 to 10 (inclusive)");
         }
         
@@ -65,7 +65,7 @@ public class WellBeingEntry implements Writable {
     // MODIFIES: this
     // EFFECTS: sets physicalState to the given Value (1-10)
     public void setPhysicalState(int state) throws InvalidStateExceptions {
-        if (1 < state || state > 10) {
+        if (1 > state || state > 10) {
             throw new InvalidStateExceptions("Physical state must be from 1 to 10 (inclusive)");
         }
 
