@@ -156,6 +156,7 @@ public class WellBeingApp {
             int physicalStateRespond = scanner.nextInt();
             try {
                 entry.setPhysicalState(physicalStateRespond);
+                inputValid = true;
             } catch (InvalidStateExceptions e) {
                 System.out.println(e.getMessage());
             }
