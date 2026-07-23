@@ -29,26 +29,42 @@ public class WellBeingEntryTest {
     }
 
     @Test
-    void testSetMentalStateOne() throws InvalidStateExceptions {
-        entry.setMentalState(1);
+    void testSetMentalStateOne() {
+        try {
+            entry.setMentalState(1);
+        } catch (InvalidStateExceptions e) {
+            fail();
+        }
         assertEquals(1, entry.getMentalState());
     }
 
     @Test
-    void testSetMentalStateTwo() throws InvalidStateExceptions {
-        entry.setMentalState(2);
+    void testSetMentalStateTwo() {
+        try {
+            entry.setMentalState(2);
+        } catch (InvalidStateExceptions e) {
+            fail();
+        }
         assertEquals(2, entry.getMentalState());
     }
 
     @Test
-    void testSetMentalStateFive() throws InvalidStateExceptions {
-        entry.setMentalState(5);
+    void testSetMentalStateFive() {
+        try {
+            entry.setMentalState(5);
+        } catch (InvalidStateExceptions e) {
+            fail();
+        }
         assertEquals(5, entry.getMentalState());
     }
 
     @Test
-    void testSetMentalStateTen() throws InvalidStateExceptions {
-        entry.setMentalState(10);
+    void testSetMentalStateTen() {
+        try {
+            entry.setMentalState(10);
+        } catch (InvalidStateExceptions e) {
+            fail();
+        }
         assertEquals(10, entry.getMentalState());
     }
 
@@ -83,20 +99,33 @@ public class WellBeingEntryTest {
     }
 
     @Test
-    void testPhysicalStateOne() throws InvalidStateExceptions {
-        entry.setPhysicalState(1);
+    void testPhysicalStateOne() {
+        try {
+            entry.setPhysicalState(1);
+        } catch (InvalidStateExceptions e) {
+            fail();
+        }
+
         assertEquals(1, entry.getPhysicalState());
     }
 
     @Test
-    void testPhysicalStateFive() throws InvalidStateExceptions {
-        entry.setPhysicalState(5);
+    void testPhysicalStateFive() {
+        try {
+            entry.setPhysicalState(5);
+        } catch (InvalidStateExceptions e) {
+            fail();
+        }
         assertEquals(5, entry.getPhysicalState());
     }
 
     @Test
-    void testPhysicalStateTen() throws InvalidStateExceptions {
-        entry.setPhysicalState(10);
+    void testPhysicalStateTen() {
+        try {
+            entry.setPhysicalState(10);
+        } catch (InvalidStateExceptions e) {
+            fail();
+        }
         assertEquals(10, entry.getPhysicalState());
     }
 
