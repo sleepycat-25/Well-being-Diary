@@ -38,6 +38,22 @@ public class WellBeingDiary implements Writable {
         }
     }
 
+    // MODIFIES: this 
+    // EFFECTS: returns entry with lowest mental state. Returns null if entries is empty
+    public WellBeingEntry getEntryWithLowestMentalState() {
+        if (!entries.isEmpty()) {
+            WellBeingEntry entryLowestMentalState = entries.get(0);
+            for (int i = 1 ; i < entries.size() ; i++) {
+                if (entryLowestMentalState.getMentalState() >  entries.get(i).getMentalState()) {
+                    entryLowestMentalState = entries.get(i);
+                }
+            }
+            return entryLowestMentalState;
+        } else {
+            return null;
+        }
+    }
+
 
     @Override
     public JSONObject toJson() {

@@ -180,4 +180,5 @@ public class WellBeingEntryTest {
         assertEquals("My whole entire body hurts, and I need my mommy :(", entry.getPersonalNote());
     }
 
+
 }
