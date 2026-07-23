@@ -43,7 +43,7 @@ public class WellBeingDiary implements Writable {
     public WellBeingEntry getEntryWithLowestMentalState() {
         if (!entries.isEmpty()) {
             WellBeingEntry entryLowestMentalState = entries.get(0);
-            for (int i = 1 ; i < entries.size() ; i++) {
+            for (int i = 1; i < entries.size(); i++) {
                 if (entryLowestMentalState.getMentalState() >  entries.get(i).getMentalState()) {
                     entryLowestMentalState = entries.get(i);
                 }

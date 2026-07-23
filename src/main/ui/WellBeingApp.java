@@ -71,6 +71,7 @@ public class WellBeingApp {
         System.out.println("\t 'e': edit an entry");
         System.out.println("\t 's' : save diary to file");
         System.out.println("\t 'l' : load diary from file");
+        System.out.println("\t 'm' : get entry with lowest mental state");
         System.out.println("\t 'q' : quit");
     }
 
@@ -89,6 +90,8 @@ public class WellBeingApp {
             saveDiary();
         } else if (command.equals("l")) {
             loadDiary();
+        } else if (command.equals("m")) {
+            viewEntryLowestMentalState();
         } else {
             System.out.println("Invalid command");
         }
@@ -369,6 +372,24 @@ public class WellBeingApp {
         System.out.println("Update successful");
     }
 
+    // EFFECTS: displays the entry with the lowest mental state, or a message if entry is null
+    private void viewEntryLowestMentalState() {
+        WellBeingEntry lowestMentalStateEntry = diary.getEntryWithLowestMentalState();
+        if (lowestMentalStateEntry == null) {
+            System.out.println("You currently have no entries");
+        } else {
+            System.out.println("Entry with lowest mental state: ");
+            System.out.println(" Date : " + lowestMentalStateEntry.getDate());
+            System.out.println(" Mental state : " + lowestMentalStateEntry.getMentalState());
+            System.out.println(" Physical state : " + lowestMentalStateEntry.getPhysicalState());
+            System.out.println(" Sleep duration : " + lowestMentalStateEntry.getSleepDuration());
+            System.out.println(" Happiness response : " + lowestMentalStateEntry.getHappinessResponse());
+            System.out.println(" Sadness response : " + lowestMentalStateEntry.getSadnessResponse());
+            System.out.println(" Anxiety response : " + lowestMentalStateEntry.getAnxietyResponse());
+            System.out.println(" Personal note : " + lowestMentalStateEntry.getPersonalNote());
+        }
+    }
+
     // EFFECTS: saves the diary to file
     private void saveDiary() {
         try {
@@ -380,6 +401,7 @@ public class WellBeingApp {
             System.out.println("Unable to write to file: " + JSON_STORE);
         }
     }
+    
 
     // MODIFIES: this
     // EFFECTS: loads the diary from file

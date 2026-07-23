@@ -1,10 +1,22 @@
-{"entries": [{
-    "date": "2026-07-22",
-    "happinessResponse": "Im alive",
-    "personalNote": "I feel okay",
-    "mentalState": 5,
-    "physicalState": 4,
-    "sleepDuration": 2,
-    "sadnessResponse": "I miss my cat",
-    "anxietyResponse": "I have a mditerm"
-}]}
+{"entries": [
+    {
+        "date": "2026-07-22",
+        "happinessResponse": "wowee",
+        "personalNote": "rgthj",
+        "mentalState": 1,
+        "physicalState": 2,
+        "sleepDuration": 4,
+        "sadnessResponse": "rgjhf",
+        "anxietyResponse": "bghvj"
+    },
+    {
+        "date": "2026-07-22",
+        "happinessResponse": "jef",
+        "personalNote": "tguh",
+        "mentalState": 5,
+        "physicalState": 3,
+        "sleepDuration": 6,
+        "sadnessResponse": "gbj",
+        "anxietyResponse": "ure"
+    }
+]}
