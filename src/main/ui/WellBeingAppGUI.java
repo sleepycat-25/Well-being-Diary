@@ -4,6 +4,8 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.IOException;
+
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
@@ -21,6 +23,9 @@ import javax.swing.JScrollPane;
 import javax.swing.JFrame;
 
 import model.WellBeingDiary;
+import model.WellBeingEntry;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Sources:
 // https://stackoverflow.com/questions/13094771/java-swing-panel-layout 
@@ -34,6 +39,7 @@ import model.WellBeingDiary;
 // https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ButtonDemoProject/src/components/ButtonDemo.java
 // https://docs.oracle.com/javase/tutorial/uiswing/examples/components/FrameDemoProject/src/components/FrameDemo.java
 // https://www.geeksforgeeks.org/java/java-joptionpane/
+// https://www.geeksforgeeks.org/java/stringbuilder-class-in-java-with-examples/ 
 
 @ExcludeFromJacocoGeneratedReport
 // Graphical User Interface of Well-Being app
@@ -42,8 +48,13 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     private WellBeingDiary diary;
     private JPanel panel;
     private JButton loadEntriesButton;
+    private JButton viewEntriesButton;
     private JButton newEntryButton;
     private JButton quitButton;
+
+    private static final String JSON_STORE = "./data/diary.json";
+    private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
 
     public WellBeingAppGUI() {
         this.setTitle("WELL-BEING DIARY");
@@ -51,11 +62,17 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         this.setSize(900, 600);
         diary = new WellBeingDiary();
 
+        jsonReader = new JsonReader(JSON_STORE);
+        jsonWriter = new JsonWriter(JSON_STORE);
+
         panel = new JPanel(); // to store the buttons
         add(panel);
 
         loadEntriesButton = new JButton("Load saved entries");
         loadEntriesButton.addActionListener(this);
+
+        viewEntriesButton = new JButton("View existing entries");
+        viewEntriesButton.addActionListener(this);
 
         newEntryButton = new JButton("Create a new entry");
         newEntryButton.addActionListener(this);
@@ -64,6 +81,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         quitButton.addActionListener(this);
 
         panel.add(loadEntriesButton);
+        panel.add(viewEntriesButton);
         panel.add(newEntryButton);
         panel.add(quitButton);
 
@@ -78,9 +96,41 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
             JOptionPane.showMessageDialog(this, "Hope to see you again! You're awesome!");
             dispose();
         } else if (e.getSource() == loadEntriesButton) {
-            // TO-DO
+            loadEntries();
+        } else if (e.getSource() == viewEntriesButton) {
+            viewEntries();
         } else if (e.getSource() == newEntryButton) {
             // TO-DO
+        }
+    }
+
+    // EFFECTS: load entries from file
+    private void loadEntries() {
+        try {
+            diary = jsonReader.read();
+            JOptionPane.showMessageDialog(this, "Entries loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    // EFFECTS: view existing entries, if any
+    private void viewEntries() {
+        if (diary.getEntries().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "You currently have no entries");
+        } else {
+            StringBuilder sb = new StringBuilder();
+            for (WellBeingEntry e : diary.getEntries()) {
+                sb.append("Date: " + e.getDate() + "\n");
+                sb.append("Mental State: " + e.getMentalState() + "\n");
+                sb.append("Physical State: " + e.getPhysicalState() + "\n");
+                sb.append("Sleep Duration: " + e.getSleepDuration() + "\n");
+                sb.append("Happiness Response: " + e.getHappinessResponse() + "\n");
+                sb.append("Sadness response: " + e.getSadnessResponse() + "\n");
+                sb.append("Anxiety response: " + e.getAnxietyResponse() + "\n");
+                sb.append("Personal note: " + e.getPersonalNote() + "\n");
+            }
+            
         }
     }
 
