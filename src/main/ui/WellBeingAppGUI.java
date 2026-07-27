@@ -6,6 +6,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.AbstractButton;
@@ -23,6 +24,7 @@ import model.WellBeingDiary;
 
 // Sources:
 // https://stackoverflow.com/questions/13094771/java-swing-panel-layout 
+// https://stackoverflow.com/questions/1234912/how-to-programmatically-close-a-jframe
 // https://www.geeksforgeeks.org/java/java-swing-jpanel-with-examples/
 // https://www.geeksforgeeks.org/java/java-jframe/ 
 // https://www.geeksforgeeks.org/software-engineering/jpanel-vs-jframe/ 
@@ -31,6 +33,7 @@ import model.WellBeingDiary;
 // https://docs.oracle.com/javase/tutorial/displayCode.html?code=
 // https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ButtonDemoProject/src/components/ButtonDemo.java
 // https://docs.oracle.com/javase/tutorial/uiswing/examples/components/FrameDemoProject/src/components/FrameDemo.java
+// https://www.geeksforgeeks.org/java/java-joptionpane/
 
 @ExcludeFromJacocoGeneratedReport
 // Graphical User Interface of Well-Being app
@@ -71,8 +74,14 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
+        if (e.getSource() == quitButton) {
+            JOptionPane.showMessageDialog(this, "Hope to see you again! You're awesome!");
+            dispose();
+        } else if (e.getSource() == loadEntriesButton) {
+            // TO-DO
+        } else if (e.getSource() == newEntryButton) {
+            // TO-DO
+        }
     }
 
 }
