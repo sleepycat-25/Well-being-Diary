@@ -8,6 +8,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JRadioButtonMenuItem;
+import javax.swing.AbstractButton;
 import javax.swing.ButtonGroup;
 import javax.swing.JMenuBar;
 import javax.swing.KeyStroke;
@@ -21,40 +22,52 @@ import javax.swing.JFrame;
 import model.WellBeingDiary;
 
 // Sources:
-// https://docs.oracle.com/javase/tutorial/uiswing/examples/components/MenuDemoProject/src/components/MenuDemo.java
 // https://stackoverflow.com/questions/13094771/java-swing-panel-layout 
 // https://www.geeksforgeeks.org/java/java-swing-jpanel-with-examples/
 // https://www.geeksforgeeks.org/java/java-jframe/ 
 // https://www.geeksforgeeks.org/software-engineering/jpanel-vs-jframe/ 
+// https://www.geeksforgeeks.org/advance-java/java-actionlistener-in-awt/ 
+// https://docs.oracle.com/javase/tutorial/uiswing/examples/components/MenuDemoProject/src/components/MenuDemo.java
+// https://docs.oracle.com/javase/tutorial/displayCode.html?code=
+// https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ButtonDemoProject/src/components/ButtonDemo.java
+// https://docs.oracle.com/javase/tutorial/uiswing/examples/components/FrameDemoProject/src/components/FrameDemo.java
 
 @ExcludeFromJacocoGeneratedReport
 // Graphical User Interface of Well-Being app
-public class WellBeingAppGUI extends JFrame implements ActionListener, ItemListener {
+public class WellBeingAppGUI extends JFrame implements ActionListener {
 
     private WellBeingDiary diary;
-    private JFrame frame;
     private JPanel panel;
     private JButton loadEntriesButton;
     private JButton newEntryButton;
     private JButton quitButton;
 
     public WellBeingAppGUI() {
+        this.setTitle("WELL-BEING DIARY");
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setSize(900, 600);
         diary = new WellBeingDiary();
 
-        frame = new JFrame("Well-being diary");
-
-        panel = new JPanel();
+        panel = new JPanel(); // to store the buttons
+        add(panel);
 
         loadEntriesButton = new JButton("Load saved entries");
+        loadEntriesButton.addActionListener(this);
+
         newEntryButton = new JButton("Create a new entry");
+        newEntryButton.addActionListener(this);
+
         quitButton = new JButton("Quit");
+        quitButton.addActionListener(this);
+
+        panel.add(loadEntriesButton);
+        panel.add(newEntryButton);
+        panel.add(quitButton);
+
+        this.setVisible(true);
     }
 
-    @Override
-    public void itemStateChanged(ItemEvent e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'itemStateChanged'");
-    }
+    
 
     @Override
     public void actionPerformed(ActionEvent e) {
