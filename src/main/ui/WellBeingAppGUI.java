@@ -40,13 +40,17 @@ import persistence.JsonWriter;
 // https://docs.oracle.com/javase/tutorial/uiswing/examples/components/FrameDemoProject/src/components/FrameDemo.java
 // https://www.geeksforgeeks.org/java/java-joptionpane/
 // https://www.geeksforgeeks.org/java/stringbuilder-class-in-java-with-examples/ 
+// https://www.geeksforgeeks.org/java/java-swing-jtextarea/ 
+// https://www.geeksforgeeks.org/java/java-awt-borderlayout-class/ 
 
 @ExcludeFromJacocoGeneratedReport
 // Graphical User Interface of Well-Being app
 public class WellBeingAppGUI extends JFrame implements ActionListener {
 
     private WellBeingDiary diary;
-    private JPanel panel;
+    private JPanel buttonPanel;
+    private JPanel entriesPanel;
+    private JTextArea spaceForEntries;
     private JButton loadEntriesButton;
     private JButton viewEntriesButton;
     private JButton newEntryButton;
@@ -65,8 +69,13 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         jsonReader = new JsonReader(JSON_STORE);
         jsonWriter = new JsonWriter(JSON_STORE);
 
-        panel = new JPanel(); // to store the buttons
-        add(panel);
+        buttonPanel = new JPanel(); // to store the buttons
+        add(buttonPanel, BorderLayout.NORTH);
+
+        entriesPanel = new JPanel();
+        spaceForEntries = new JTextArea();
+        entriesPanel.add(spaceForEntries);
+        add(entriesPanel, BorderLayout.CENTER);
 
         loadEntriesButton = new JButton("Load saved entries");
         loadEntriesButton.addActionListener(this);
@@ -80,10 +89,10 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         quitButton = new JButton("Quit");
         quitButton.addActionListener(this);
 
-        panel.add(loadEntriesButton);
-        panel.add(viewEntriesButton);
-        panel.add(newEntryButton);
-        panel.add(quitButton);
+        buttonPanel.add(loadEntriesButton);
+        buttonPanel.add(viewEntriesButton);
+        buttonPanel.add(newEntryButton);
+        buttonPanel.add(quitButton);
 
         this.setVisible(true);
     }
@@ -129,7 +138,9 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
                 sb.append("Sadness response: " + e.getSadnessResponse() + "\n");
                 sb.append("Anxiety response: " + e.getAnxietyResponse() + "\n");
                 sb.append("Personal note: " + e.getPersonalNote() + "\n");
+                sb.append("----------------------------------------------------- \n");
             }
+            spaceForEntries.setText(sb.toString());
             
         }
     }
