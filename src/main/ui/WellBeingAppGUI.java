@@ -4,6 +4,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.JMenu;
@@ -24,6 +25,7 @@ import javax.swing.JFrame;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
+import model.exceptions.InvalidStateExceptions;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -54,6 +56,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     private JButton loadEntriesButton;
     private JButton viewEntriesButton;
     private JButton newEntryButton;
+    private JButton saveButton;
     private JButton quitButton;
 
     private static final String JSON_STORE = "./data/diary.json";
@@ -86,12 +89,16 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         newEntryButton = new JButton("Create a new entry");
         newEntryButton.addActionListener(this);
 
+        saveButton = new JButton("Save existing entries");
+        saveButton.addActionListener(this);
+
         quitButton = new JButton("Quit");
         quitButton.addActionListener(this);
 
         buttonPanel.add(loadEntriesButton);
         buttonPanel.add(viewEntriesButton);
         buttonPanel.add(newEntryButton);
+        buttonPanel.add(saveButton);
         buttonPanel.add(quitButton);
 
         this.setVisible(true);
@@ -109,7 +116,9 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         } else if (e.getSource() == viewEntriesButton) {
             viewEntries();
         } else if (e.getSource() == newEntryButton) {
-            // TO-DO
+            createEntry();
+        } else if (e.getSource() == saveButton) {
+            saveEntries();
         }
     }
 
@@ -142,6 +151,58 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
             }
             spaceForEntries.setText(sb.toString());
             
+        }
+    }
+
+    // EFFECTS: lets users create a new entry
+    private void createEntry() {
+        WellBeingEntry entry = new WellBeingEntry();
+
+        try {
+            String mentalStateInput = JOptionPane.showInputDialog(this, "How would you rate your mental state today (1-10)?");
+            int mentalState = Integer.parseInt(mentalStateInput); // convert string to integer
+            entry.setMentalState(mentalState);
+        } catch (InvalidStateExceptions e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+
+        try {
+            String physicalStateInput = JOptionPane.showInputDialog(this, "How would you rate your physical state today (1-10)?");
+            int physicalState = Integer.parseInt(physicalStateInput); // convert string to integer
+            entry.setPhysicalState(physicalState);
+        } catch (InvalidStateExceptions e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+
+        String sleepDurationInput = JOptionPane.showInputDialog(this, "How many hours did you sleep last night?");
+        int hours = Integer.parseInt(sleepDurationInput);
+        entry.setSleepDuration(hours);
+
+        String happinessResponseInput = JOptionPane.showInputDialog(this, "What makes you happy today?");
+        entry.addHappinessResponse(happinessResponseInput);
+
+        String sadnessResponseInput = JOptionPane.showInputDialog(this, "What makes you sad today?");
+        entry.addSadnessResponse(sadnessResponseInput);
+
+        String anxietyResponseInput = JOptionPane.showInputDialog(this, "What makes you anxious today?");
+        entry.addAnxietyResponse(anxietyResponseInput);
+        
+        String personalNoteInput = JOptionPane.showInputDialog(this, "Please feel free to add any personal notes about your well-being today!");
+        entry.addPersonalNote(personalNoteInput);
+
+        diary.addEntry(entry);
+        viewEntries();
+    }
+
+    // EFFECTS:
+    private void saveEntries() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(diary);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Saved diary to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Unable to write to file: " + JSON_STORE);
         }
     }
 
