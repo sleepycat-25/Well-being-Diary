@@ -22,6 +22,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JScrollPane;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 
 import model.WellBeingDiary;
 import model.WellBeingEntry;
@@ -44,6 +45,8 @@ import persistence.JsonWriter;
 // https://www.geeksforgeeks.org/java/stringbuilder-class-in-java-with-examples/ 
 // https://www.geeksforgeeks.org/java/java-swing-jtextarea/ 
 // https://www.geeksforgeeks.org/java/java-awt-borderlayout-class/ 
+// https://www.geeksforgeeks.org/java/jlabel-java-swing/
+// https://stackoverflow.com/questions/5895829/resizing-image-in-java
 
 @ExcludeFromJacocoGeneratedReport
 // Graphical User Interface of Well-Being app
@@ -58,6 +61,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     private JButton newEntryButton;
     private JButton saveButton;
     private JButton quitButton;
+    private JLabel image;
 
     private static final String JSON_STORE = "./data/diary.json";
     private JsonReader jsonReader;
@@ -94,6 +98,15 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
 
         quitButton = new JButton("Quit");
         quitButton.addActionListener(this);
+
+        ImageIcon icon = new ImageIcon("image/wellbeing.png");
+        Image original = icon.getImage();
+        Image scaledImage = original.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        
+        ImageIcon smallIcon = new ImageIcon(scaledImage);
+        image = new JLabel(smallIcon);
+        entriesPanel.add(image);
+        image.setVisible(false);
 
         buttonPanel.add(loadEntriesButton);
         buttonPanel.add(viewEntriesButton);
@@ -192,6 +205,8 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
 
         diary.addEntry(entry);
         viewEntries();
+
+        image.setVisible(true);
     }
 
     // EFFECTS:
