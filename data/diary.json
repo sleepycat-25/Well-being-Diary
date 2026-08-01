@@ -1,32 +1,10 @@
-{"entries": [
-    {
-        "date": "2026-07-22",
-        "happinessResponse": "wowee",
-        "personalNote": "rgthj",
-        "mentalState": 1,
-        "physicalState": 2,
-        "sleepDuration": 4,
-        "sadnessResponse": "rgjhf",
-        "anxietyResponse": "bghvj"
-    },
-    {
-        "date": "2026-07-22",
-        "happinessResponse": "jef",
-        "personalNote": "tguh",
-        "mentalState": 5,
-        "physicalState": 3,
-        "sleepDuration": 6,
-        "sadnessResponse": "gbj",
-        "anxietyResponse": "ure"
-    },
-    {
-        "date": "2026-07-28",
-        "happinessResponse": "jhbvfdnkcsm",
-        "personalNote": "bvhjfnd",
-        "mentalState": 1,
-        "physicalState": 2,
-        "sleepDuration": 4,
-        "sadnessResponse": "jhbvfdnks",
-        "anxietyResponse": "jhgfvdk"
-    }
-]}
+{"entries": [{
+    "date": "2026-07-31",
+    "happinessResponse": "I feel fresh",
+    "personalNote": "Im alive yay",
+    "mentalState": 10,
+    "physicalState": 10,
+    "sleepDuration": 12,
+    "sadnessResponse": "I have an exam",
+    "anxietyResponse": "My project is due soon"
+}]}

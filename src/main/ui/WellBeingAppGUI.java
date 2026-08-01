@@ -47,6 +47,7 @@ import persistence.JsonWriter;
 // https://www.geeksforgeeks.org/java/java-awt-borderlayout-class/ 
 // https://www.geeksforgeeks.org/java/jlabel-java-swing/
 // https://stackoverflow.com/questions/5895829/resizing-image-in-java
+// https://stackoverflow.com/questions/39849984/what-is-a-numberformatexception-and-how-can-i-fix-it
 
 @ExcludeFromJacocoGeneratedReport
 // Graphical User Interface of Well-Being app
@@ -61,6 +62,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     private JButton newEntryButton;
     private JButton saveButton;
     private JButton quitButton;
+    private JButton lowestMentalStateButton;
     private JLabel image;
 
     private static final String JSON_STORE = "./data/diary.json";
@@ -84,7 +86,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         entriesPanel.add(spaceForEntries);
         add(entriesPanel, BorderLayout.CENTER);
 
-        loadEntriesButton = new JButton("Load saved entries");
+        loadEntriesButton = new JButton("Load entries");
         loadEntriesButton.addActionListener(this);
 
         viewEntriesButton = new JButton("View existing entries");
@@ -93,8 +95,11 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         newEntryButton = new JButton("Create a new entry");
         newEntryButton.addActionListener(this);
 
-        saveButton = new JButton("Save existing entries");
+        saveButton = new JButton("Save");
         saveButton.addActionListener(this);
+
+        lowestMentalStateButton = new JButton("Get entry with lowest mental state");
+        lowestMentalStateButton.addActionListener(this);
 
         quitButton = new JButton("Quit");
         quitButton.addActionListener(this);
@@ -102,7 +107,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         ImageIcon icon = new ImageIcon("image/wellbeing.png");
         Image original = icon.getImage();
         Image scaledImage = original.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-        
+
         ImageIcon smallIcon = new ImageIcon(scaledImage);
         image = new JLabel(smallIcon);
         entriesPanel.add(image);
@@ -112,12 +117,11 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         buttonPanel.add(viewEntriesButton);
         buttonPanel.add(newEntryButton);
         buttonPanel.add(saveButton);
+        buttonPanel.add(lowestMentalStateButton);
         buttonPanel.add(quitButton);
 
         this.setVisible(true);
     }
-
-    
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -132,6 +136,8 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
             createEntry();
         } else if (e.getSource() == saveButton) {
             saveEntries();
+        } else if (e.getSource() == lowestMentalStateButton) {
+            loadLowestMentalStateEntry();
         }
     }
 
@@ -163,7 +169,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
                 sb.append("----------------------------------------------------- \n");
             }
             spaceForEntries.setText(sb.toString());
-            
+
         }
     }
 
@@ -172,24 +178,39 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         WellBeingEntry entry = new WellBeingEntry();
 
         try {
-            String mentalStateInput = JOptionPane.showInputDialog(this, "How would you rate your mental state today (1-10)?");
+            String mentalStateInput = JOptionPane.showInputDialog(this,
+                    "How would you rate your mental state today (1-10)?");
             int mentalState = Integer.parseInt(mentalStateInput); // convert string to integer
             entry.setMentalState(mentalState);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Error: Mental state should be a number between 1 to 10");
+            return; // invalid input cancels the entry
         } catch (InvalidStateExceptions e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
+            return;
         }
 
         try {
-            String physicalStateInput = JOptionPane.showInputDialog(this, "How would you rate your physical state today (1-10)?");
+            String physicalStateInput = JOptionPane.showInputDialog(this,
+                    "How would you rate your physical state today (1-10)?");
             int physicalState = Integer.parseInt(physicalStateInput); // convert string to integer
             entry.setPhysicalState(physicalState);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Error: Physical state should be a number between 1 to 10");
+            return;
         } catch (InvalidStateExceptions e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
+            return;
         }
 
-        String sleepDurationInput = JOptionPane.showInputDialog(this, "How many hours did you sleep last night?");
-        int hours = Integer.parseInt(sleepDurationInput);
-        entry.setSleepDuration(hours);
+        try {
+            String sleepDurationInput = JOptionPane.showInputDialog(this, "How many hours did you sleep last night?");
+            int hours = Integer.parseInt(sleepDurationInput);
+            entry.setSleepDuration(hours);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Error: Sleep duration must be an integer");
+            return;
+        }
 
         String happinessResponseInput = JOptionPane.showInputDialog(this, "What makes you happy today?");
         entry.addHappinessResponse(happinessResponseInput);
@@ -199,8 +220,9 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
 
         String anxietyResponseInput = JOptionPane.showInputDialog(this, "What makes you anxious today?");
         entry.addAnxietyResponse(anxietyResponseInput);
-        
-        String personalNoteInput = JOptionPane.showInputDialog(this, "Please feel free to add any personal notes about your well-being today!");
+
+        String personalNoteInput = JOptionPane.showInputDialog(this,
+                "Please feel free to add any personal notes about your well-being today!");
         entry.addPersonalNote(personalNoteInput);
 
         diary.addEntry(entry);
@@ -209,7 +231,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         image.setVisible(true);
     }
 
-    // EFFECTS:
+    // EFFECTS: Saves the user's entries to json
     private void saveEntries() {
         try {
             jsonWriter.open();
@@ -218,6 +240,28 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
             JOptionPane.showMessageDialog(this, "Saved diary to " + JSON_STORE);
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // EFFECTS: Shows a pop up showing the entry with the lowest mental state
+    private void loadLowestMentalStateEntry() {
+        WellBeingEntry entry = diary.getEntryWithLowestMentalState();
+
+        if (entry == null) {
+            JOptionPane.showMessageDialog(this, "You currently have no entries");
+        } else {
+            StringBuilder sb = new StringBuilder();
+            sb.append("ENTRY WITH LOWEST MENTAL STATE \n");
+            sb.append("Date: " + entry.getDate() + "\n");
+            sb.append("Mental State: " + entry.getMentalState() + "\n");
+            sb.append("Physical State: " + entry.getPhysicalState() + "\n");
+            sb.append("Sleep Duration: " + entry.getSleepDuration() + "\n");
+            sb.append("Happiness Response: " + entry.getHappinessResponse() + "\n");
+            sb.append("Sadness response: " + entry.getSadnessResponse() + "\n");
+            sb.append("Anxiety response: " + entry.getAnxietyResponse() + "\n");
+            sb.append("Personal note: " + entry.getPersonalNote() + "\n");
+
+            JOptionPane.showMessageDialog(this, sb.toString());
         }
     }
 
