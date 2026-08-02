@@ -82,8 +82,13 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         add(buttonPanel, BorderLayout.NORTH);
 
         entriesPanel = new JPanel();
-        spaceForEntries = new JTextArea();
-        entriesPanel.add(spaceForEntries);
+        spaceForEntries = new JTextArea(30, 60);
+        spaceForEntries.setEditable(false);
+
+        JScrollPane scrollableEntriesArea = new JScrollPane(spaceForEntries);
+
+        entriesPanel.add(scrollableEntriesArea);
+
         add(entriesPanel, BorderLayout.CENTER);
 
         loadEntriesButton = new JButton("Load entries");
