@@ -18,5 +18,25 @@
         "sleepDuration": 2,
         "sadnessResponse": "stuff",
         "anxietyResponse": "stuff"
+    },
+    {
+        "date": "2026-08-02",
+        "happinessResponse": "stuff",
+        "personalNote": "yay",
+        "mentalState": 10,
+        "physicalState": 10,
+        "sleepDuration": 10,
+        "sadnessResponse": "idk",
+        "anxietyResponse": "idk"
+    },
+    {
+        "date": "2026-08-02",
+        "happinessResponse": "idk",
+        "personalNote": "idk",
+        "mentalState": 2,
+        "physicalState": 3,
+        "sleepDuration": 4,
+        "sadnessResponse": "stuff",
+        "anxietyResponse": "other stuff"
     }
 ]}
