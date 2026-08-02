@@ -1,4 +1,5 @@
-# Well-being Journal -- A personal project by Aisyah Sudarmaji 
+# A Well-Being Journal App 
+## By Aisyah Sudarmaji 
 
 ## About this project:  
 - This application will be a well-being journal, where users can log their mental and physical states to track their wellbeing.   
