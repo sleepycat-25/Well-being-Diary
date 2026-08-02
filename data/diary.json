@@ -1,10 +1,22 @@
-{"entries": [{
-    "date": "2026-07-31",
-    "happinessResponse": "I feel fresh",
-    "personalNote": "Im alive yay",
-    "mentalState": 10,
-    "physicalState": 10,
-    "sleepDuration": 12,
-    "sadnessResponse": "I have an exam",
-    "anxietyResponse": "My project is due soon"
-}]}
+{"entries": [
+    {
+        "date": "2026-07-31",
+        "happinessResponse": "I feel fresh",
+        "personalNote": "Im alive yay",
+        "mentalState": 10,
+        "physicalState": 10,
+        "sleepDuration": 12,
+        "sadnessResponse": "I have an exam",
+        "anxietyResponse": "My project is due soon"
+    },
+    {
+        "date": "2026-08-02",
+        "happinessResponse": "stuff",
+        "personalNote": "yay?",
+        "mentalState": 3,
+        "physicalState": 10,
+        "sleepDuration": 2,
+        "sadnessResponse": "stuff",
+        "anxietyResponse": "stuff"
+    }
+]}

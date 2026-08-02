@@ -15,4 +15,12 @@
 - As a user, when I select the quit option from the application menu, I want to have the option to save the entire state of my well-being diary to file.
 - As a user, when I start the application, I want to have the option to load the last/most recent state of my well-being diary to file.
 
+## Instructions for end user:  
+- You can view all the entries you've logged and saved to your diary by clicking "Load entries," and "View existing entries." This will display all your saved entries, or a message if you have not saved any entries to your diary.  
+- You can create a new entry by clicking the "Create a new entry" button and answering the questions given to you. If you entered an invalid value, your entry will be canceled and you would have to re-click the "Create a new entry" button and re-answer the questions from the beginning.   
+- Once you create a new entry, a wellbeing icon will be shown on the side.    
+- You can view your entry with the lowest mental state by clicking the "Get entry with lowest mental state button."  
+- You can save the state of the application by clicking the "Save" button, and you can reload the state of the application by clicking the "Load entries" button.  
+
+
  
