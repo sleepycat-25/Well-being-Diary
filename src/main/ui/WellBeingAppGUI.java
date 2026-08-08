@@ -141,7 +141,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == quitButton) {
             JOptionPane.showMessageDialog(this, "Hope to see you again! You're awesome!");
-            // printEvents();
+            printEvents();
             dispose();
         } else if (e.getSource() == loadEntriesButton) {
             loadEntries();
@@ -212,7 +212,8 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: entry
-    // EFFECTS: lets users input their mental state, or throw an exception if invalid
+    // EFFECTS: lets users input their mental state, or throw an exception if
+    // invalid
     private boolean inputMentalState(WellBeingEntry entry) {
         try {
             String mentalStateInput = JOptionPane.showInputDialog(this,
@@ -230,7 +231,8 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: entry
-    // EFFECTS: lets users input their physical state, or throw an exception if invalid
+    // EFFECTS: lets users input their physical state, or throw an exception if
+    // invalid
     private boolean inputPhysicalState(WellBeingEntry entry) {
         try {
             String physicalStateInput = JOptionPane.showInputDialog(this,
@@ -248,7 +250,8 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: entry
-    // EFFECTS: lets users input their sleep duration, or throw an exception if invalid
+    // EFFECTS: lets users input their sleep duration, or throw an exception if
+    // invalid
     private boolean inputSleepDuration(WellBeingEntry entry) {
         try {
             String sleepDurationInput = JOptionPane.showInputDialog(this, "How many hours did you sleep last night?");
@@ -262,8 +265,8 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: entry
-    // EFFECTS: lets users add responses to what makes them happy, sad, and anxious, 
-    //          as well as any personal note they'd like to add
+    // EFFECTS: lets users add responses to what makes them happy, sad, and anxious,
+    // as well as any personal note they'd like to add
     private void addResponses(WellBeingEntry entry) {
         String happinessResponseInput = JOptionPane.showInputDialog(this, "What makes you happy today?");
         entry.addHappinessResponse(happinessResponseInput);
@@ -320,11 +323,11 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         public void windowClosing(WindowEvent e) {
             printEvents();
         }
+    }
 
-        private void printEvents() {
-            for (Event e : EventLog.getInstance()) {
-                System.out.println(e);
-            }
+    private void printEvents() {
+        for (Event e : EventLog.getInstance()) {
+            System.out.println(e);
         }
     }
 

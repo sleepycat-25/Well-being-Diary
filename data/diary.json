@@ -1,10 +1,22 @@
-{"entries": [{
-    "date": "2026-08-08",
-    "happinessResponse": "idk",
-    "personalNote": "idk",
-    "mentalState": 2,
-    "physicalState": 3,
-    "sleepDuration": 4,
-    "sadnessResponse": "idk",
-    "anxietyResponse": "idk"
-}]}
+{"entries": [
+    {
+        "date": "2026-08-08",
+        "happinessResponse": "idk",
+        "personalNote": "idk",
+        "mentalState": 2,
+        "physicalState": 3,
+        "sleepDuration": 4,
+        "sadnessResponse": "idk",
+        "anxietyResponse": "idk"
+    },
+    {
+        "date": "2026-08-08",
+        "happinessResponse": "life",
+        "personalNote": "idk",
+        "mentalState": 10,
+        "physicalState": 10,
+        "sleepDuration": 10,
+        "sadnessResponse": "life",
+        "anxietyResponse": "life"
+    }
+]}
