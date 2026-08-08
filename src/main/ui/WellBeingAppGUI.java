@@ -23,7 +23,8 @@ import javax.swing.JTextArea;
 import javax.swing.JScrollPane;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-
+import model.Event;
+import model.EventLog;
 import model.WellBeingDiary;
 import model.WellBeingEntry;
 import model.exceptions.InvalidStateExceptions;
@@ -48,6 +49,8 @@ import persistence.JsonWriter;
 // https://www.geeksforgeeks.org/java/jlabel-java-swing/
 // https://stackoverflow.com/questions/5895829/resizing-image-in-java
 // https://stackoverflow.com/questions/39849984/what-is-a-numberformatexception-and-how-can-i-fix-it
+// https://docs.oracle.com/javase/tutorial/uiswing/events/windowlistener.html 
+// https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowAdapter.html 
 
 @ExcludeFromJacocoGeneratedReport
 // Graphical User Interface of Well-Being app
@@ -98,6 +101,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
         image.setVisible(false);
 
         initializeButtons();
+        this.addWindowListener(new WindowCloseListener());
 
         this.setVisible(true);
     }
@@ -137,6 +141,7 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == quitButton) {
             JOptionPane.showMessageDialog(this, "Hope to see you again! You're awesome!");
+            // printEvents();
             dispose();
         } else if (e.getSource() == loadEntriesButton) {
             loadEntries();
@@ -306,6 +311,20 @@ public class WellBeingAppGUI extends JFrame implements ActionListener {
             sb.append("Personal note: " + entry.getPersonalNote() + "\n");
 
             JOptionPane.showMessageDialog(this, sb.toString());
+        }
+    }
+
+    private class WindowCloseListener extends WindowAdapter {
+
+        @Override
+        public void windowClosing(WindowEvent e) {
+            printEvents();
+        }
+
+        private void printEvents() {
+            for (Event e : EventLog.getInstance()) {
+                System.out.println(e);
+            }
         }
     }
 

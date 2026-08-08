@@ -26,6 +26,8 @@ public class WellBeingDiary implements Writable {
     // EFFECTS: adds a new entry to the diary
     public void addEntry(WellBeingEntry entry) {
         entries.add(entry);
+
+        EventLog.getInstance().logEvent(new Event("An entry was added to the well-being diary"));
     }
 
     // REQUIRES: entry is not null
@@ -35,6 +37,8 @@ public class WellBeingDiary implements Writable {
     public void deleteEntry(WellBeingEntry entry) {
         if (entries.contains(entry)) {
             entries.remove(entry);
+
+            EventLog.getInstance().logEvent(new Event("An entry was deleted from the well-being diary"));
         }
     }
 
@@ -48,6 +52,7 @@ public class WellBeingDiary implements Writable {
                     entryLowestMentalState = entries.get(i);
                 }
             }
+            EventLog.getInstance().logEvent(new Event("The entry with lowest mental state was retrieved"));
             return entryLowestMentalState;
         } else {
             return null;
