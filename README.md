@@ -26,13 +26,13 @@
 ## Phase 4: Task 2 (Event logging)
 ### Here is an example of the events happening: 
 Sun Aug 09 01:29:03 PDT 2026  
-An entry was added to the well-being diary 
-Sun Aug 09 01:29:03 PDT 2026 
-An entry was added to the well-being diary 
-Sun Aug 09 01:29:24 PDT 2026 
-An entry was added to the well-being diary 
-Sun Aug 09 01:29:28 PDT 2026 
-The entry with lowest mental state was retrieved 
+An entry was added to the well-being diary   
+Sun Aug 09 01:29:03 PDT 2026   
+An entry was added to the well-being diary   
+Sun Aug 09 01:29:24 PDT 2026   
+An entry was added to the well-being diary   
+Sun Aug 09 01:29:28 PDT 2026   
+The entry with lowest mental state was retrieved   
 
 
  
