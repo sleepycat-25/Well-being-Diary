@@ -18,5 +18,15 @@
         "sleepDuration": 10,
         "sadnessResponse": "life",
         "anxietyResponse": "life"
+    },
+    {
+        "date": "2026-08-09",
+        "happinessResponse": "im alive",
+        "personalNote": "i couldnt sleep",
+        "mentalState": 8,
+        "physicalState": 2,
+        "sleepDuration": 0,
+        "sadnessResponse": "idk",
+        "anxietyResponse": "idk"
     }
 ]}
