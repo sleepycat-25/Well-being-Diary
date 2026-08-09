@@ -34,5 +34,8 @@ An entry was added to the well-being diary
 Sun Aug 09 01:29:28 PDT 2026   
 The entry with lowest mental state was retrieved   
 
+## Things to improve:   
+I would improve my GUI class by breaking down some of the code into helper methods, to maintain high cohesion (and thus adhere to the Single Responsibility Principle). Refactoring my GUI would also improve readability, which can make it easier for debugging, as well as avoid code duplication. Additionally, I also would love to do more on the visual aspect of the app. Currently, only a simple well-being icon is shown when an entry is made. In the future, I'd like to add a graph (e.g., of user's mental/physical state over time). 
+
 
  
